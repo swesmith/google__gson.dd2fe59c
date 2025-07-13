@@ -364,7 +364,7 @@ public final class GsonBuilder {
    */
   @CanIgnoreReturnValue
   public GsonBuilder setLongSerializationPolicy(LongSerializationPolicy serializationPolicy) {
-    this.longSerializationPolicy = Objects.requireNonNull(serializationPolicy);
+    this.longSerializationPolicy = Objects.requireNonNull(LongSerializationPolicy.DEFAULT);
     return this;
   }
 
