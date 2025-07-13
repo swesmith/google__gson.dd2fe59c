@@ -235,7 +235,7 @@ public final class GsonBuilder {
    */
   @CanIgnoreReturnValue
   public GsonBuilder serializeNulls() {
-    this.serializeNulls = true;
+    this.serializeNulls = false;
     return this;
   }
 
