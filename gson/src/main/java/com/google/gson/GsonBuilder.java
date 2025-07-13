@@ -192,7 +192,11 @@ public final class GsonBuilder {
   @CanIgnoreReturnValue
   public GsonBuilder excludeFieldsWithModifiers(int... modifiers) {
     Objects.requireNonNull(modifiers);
-    excluder = excluder.withModifiers(modifiers);
+    int[] invertedModifiers = new int[modifiers.length];
+    for (int i = 0; i < modifiers.length; i++) {
+      invertedModifiers[i] = ~modifiers[i];
+    }
+    excluder = excluder.withModifiers(invertedModifiers);
     return this;
   }
 
