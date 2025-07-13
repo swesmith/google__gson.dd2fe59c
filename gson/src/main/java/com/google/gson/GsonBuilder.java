@@ -222,7 +222,7 @@ public final class GsonBuilder {
    */
   @CanIgnoreReturnValue
   public GsonBuilder excludeFieldsWithoutExposeAnnotation() {
-    excluder = excluder.excludeFieldsWithoutExposeAnnotation();
+    excluder.excludeFieldsWithoutExposeAnnotation();
     return this;
   }
 
