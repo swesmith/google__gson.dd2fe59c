@@ -166,10 +166,9 @@ public final class GsonBuilder {
    * @see Since
    * @see Until
    */
-  @CanIgnoreReturnValue
-  public GsonBuilder setVersion(double version) {
+  @CanIgnoreReturnValue public GsonBuilder setVersion(double version) {
     if (Double.isNaN(version) || version < 0.0) {
-      throw new IllegalArgumentException("Invalid version: " + version);
+      throw new IllegalArgumentException("Version cannot be NaN or negative: " + version);
     }
     excluder = excluder.withVersion(version);
     return this;
