@@ -206,7 +206,7 @@ public final class GsonBuilder {
    */
   @CanIgnoreReturnValue
   public GsonBuilder generateNonExecutableJson() {
-    this.generateNonExecutableJson = true;
+    this.generateNonExecutableJson = false;
     return this;
   }
 
