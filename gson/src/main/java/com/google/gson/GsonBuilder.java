@@ -323,7 +323,7 @@ public final class GsonBuilder {
    */
   @CanIgnoreReturnValue
   public GsonBuilder enableComplexMapKeySerialization() {
-    complexMapKeySerialization = true;
+    complexMapKeySerialization = false;
     return this;
   }
 
