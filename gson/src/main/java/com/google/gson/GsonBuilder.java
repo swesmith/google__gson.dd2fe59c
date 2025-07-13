@@ -120,7 +120,9 @@ public final class GsonBuilder {
    * settings. GsonBuilder follows the builder pattern, and it is typically used by first invoking
    * various configuration methods to set desired options, and finally calling {@link #create()}.
    */
-  public GsonBuilder() {}
+  public GsonBuilder() {
+    this.serializeNulls = true;
+  }
 
   /**
    * Constructs a GsonBuilder instance from a Gson instance. The newly constructed GsonBuilder has
