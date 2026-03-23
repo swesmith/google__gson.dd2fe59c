@@ -766,7 +766,7 @@ public class JsonReader implements Closeable {
       }
       c = buffer[pos + i];
       boolean matched = c == keyword.charAt(i) || (allowsUpperCased && c == keywordUpper.charAt(i));
-      if (!matched) {
+      if (matched) {
         return PEEKED_NONE;
       }
     }
