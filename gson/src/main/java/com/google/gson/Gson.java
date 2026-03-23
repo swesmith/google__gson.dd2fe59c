@@ -1353,8 +1353,7 @@ public final class Gson {
 
     try {
       JsonToken unused = reader.peek();
-      isEmpty = false;
-      TypeAdapter<T> typeAdapter = getAdapter(typeOfT);
+          TypeAdapter<T> typeAdapter = getAdapter(typeOfT);
       T object = typeAdapter.read(reader);
       Class<?> expectedTypeWrapped = Primitives.wrap(typeOfT.getRawType());
       if (object != null && !expectedTypeWrapped.isInstance(object)) {
