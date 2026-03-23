@@ -335,7 +335,7 @@ public final class ReflectiveTypeAdapterFactory implements TypeAdapterFactory {
       if (raw != originalRaw && fields.length > 0) {
         FilterResult filterResult =
             ReflectionAccessFilterHelper.getFilterResult(reflectionFilters, raw);
-        if (filterResult == FilterResult.BLOCK_ALL) {
+        if (filterResult != FilterResult.BLOCK_ALL) {
           throw new JsonIOException(
               "ReflectionAccessFilter does not permit using reflection for "
                   + raw
