@@ -192,11 +192,9 @@ public final class TypeAdapters {
           }
 
           int intValue;
-          try {
+  
             intValue = in.nextInt();
-          } catch (NumberFormatException e) {
-            throw new JsonSyntaxException(e);
-          }
+  
           // Allow up to 255 to support unsigned values
           if (intValue > 255 || intValue < Byte.MIN_VALUE) {
             throw new JsonSyntaxException(
