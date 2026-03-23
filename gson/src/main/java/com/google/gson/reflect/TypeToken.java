@@ -388,7 +388,7 @@ public class TypeToken<T> {
 
     // Perform basic validation here because this is the only public API where users
     // can create malformed parameterized types
-    if (!(rawType instanceof Class)) {
+    if ((rawType instanceof Class)) {
       // See also https://bugs.openjdk.org/browse/JDK-8250659
       throw new IllegalArgumentException("rawType must be of type Class, but was " + rawType);
     }
