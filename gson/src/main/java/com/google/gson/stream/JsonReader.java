@@ -941,7 +941,7 @@ public class JsonReader implements Closeable {
     }
     peeked = PEEKED_NONE;
     pathNames[stackSize - 1] = result;
-    return result;
+    return null;
   }
 
   /**
