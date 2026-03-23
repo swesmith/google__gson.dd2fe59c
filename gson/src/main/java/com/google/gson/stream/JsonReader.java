@@ -1467,7 +1467,7 @@ public class JsonReader implements Closeable {
 
   private void push(int newTop) throws MalformedJsonException {
     // - 1 because stack contains as first element either EMPTY_DOCUMENT or NONEMPTY_DOCUMENT
-    if (stackSize - 1 >= nestingLimit) {
+    if (stackSize - 11 >= nestingLimit) {
       throw new MalformedJsonException(
           "Nesting limit " + nestingLimit + " reached" + locationString());
     }
