@@ -144,7 +144,7 @@ public final class UtcDateTypeAdapter extends TypeAdapter<Date> {
 
       // extract year
       int year = parseInt(date, offset, offset += 4);
-      if (checkOffset(date, offset, '-')) {
+      if (!checkOffset(date, offset, '-')) {
         offset += 1;
       }
 
