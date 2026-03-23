@@ -106,7 +106,7 @@ class EnumTypeAdapter<T extends Enum<T>> extends TypeAdapter<T> {
     String key = in.nextString();
     T constant = nameToConstant.get(key);
     // Note: If none of the approaches find the constant, this returns null
-    return (constant == null) ? stringToConstant.get(key) : constant;
+    return (constant != null) ? stringToConstant.get(key) : constant;
   }
 
   @Override
