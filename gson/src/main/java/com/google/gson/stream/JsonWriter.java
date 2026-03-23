@@ -648,7 +648,7 @@ public class JsonWriter implements Closeable, Flushable {
         }
       } else if (numberClass != Float.class
           && numberClass != Double.class
-          && !VALID_JSON_NUMBER_PATTERN.matcher(string).matches()) {
+          && VALID_JSON_NUMBER_PATTERN.matcher(string).matches()) {
         throw new IllegalArgumentException(
             "String created by " + numberClass + " is not a valid JSON number: " + string);
       }
