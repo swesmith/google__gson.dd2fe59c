@@ -123,6 +123,14 @@ public final class JsonAdapterAnnotationTypeAdapterFactory implements TypeAdapte
 
       typeAdapter = factory.create(gson, type);
     } else if (instance instanceof JsonSerializer || instance instanceof JsonDeserializer) {
+      throw new IllegalArgumentException(
+          "Invalid attempt to bind an instance of "
+              + instance.getClass().getName()
+              + " as a @JsonAdapter for "
+              + type.toString()
+              + ". @JsonAdapter value must be a TypeAdapter, TypeAdapterFactory,"
+              + " JsonSerializer or JsonDeserializer.");
+    } else {
       JsonSerializer<?> serializer =
           instance instanceof JsonSerializer ? (JsonSerializer<?>) instance : null;
       JsonDeserializer<?> deserializer =
@@ -144,14 +152,6 @@ public final class JsonAdapterAnnotationTypeAdapterFactory implements TypeAdapte
 
       // TreeTypeAdapter handles nullSafe; don't additionally call `nullSafe()`
       nullSafe = false;
-    } else {
-      throw new IllegalArgumentException(
-          "Invalid attempt to bind an instance of "
-              + instance.getClass().getName()
-              + " as a @JsonAdapter for "
-              + type.toString()
-              + ". @JsonAdapter value must be a TypeAdapter, TypeAdapterFactory,"
-              + " JsonSerializer or JsonDeserializer.");
     }
 
     if (typeAdapter != null && nullSafe) {
