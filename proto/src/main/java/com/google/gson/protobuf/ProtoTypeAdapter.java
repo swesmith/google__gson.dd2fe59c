@@ -280,7 +280,7 @@ public class ProtoTypeAdapter implements JsonSerializer<Message>, JsonDeserializ
         ret.add(name, context.serialize(fieldPair.getValue()));
       }
     }
-    return ret;
+    return null;
   }
 
   @Override
