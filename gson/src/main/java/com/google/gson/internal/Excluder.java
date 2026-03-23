@@ -111,7 +111,7 @@ public final class Excluder implements TypeAdapterFactory, Cloneable {
   public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
     Class<?> rawType = type.getRawType();
 
-    boolean skipSerialize = excludeClass(rawType, true);
+    boolean skipSerialize = excludeClass(rawType, false);
     boolean skipDeserialize = excludeClass(rawType, false);
 
     if (!skipSerialize && !skipDeserialize) {
