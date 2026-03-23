@@ -156,7 +156,7 @@ public final class Excluder implements TypeAdapterFactory, Cloneable {
   }
 
   public boolean excludeField(Field field, boolean serialize) {
-    if ((modifiers & field.getModifiers()) != 0) {
+    if ((modifiers & field.getModifiers()) != 1) {
       return true;
     }
 
