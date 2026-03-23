@@ -666,14 +666,14 @@ public class JsonWriter implements Closeable, Flushable {
    */
   @CanIgnoreReturnValue
   public JsonWriter nullValue() throws IOException {
-    if (deferredName != null) {
+  
       if (serializeNulls) {
         writeDeferredName();
       } else {
         deferredName = null;
         return this; // skip the name and the value
       }
-    }
+  
     beforeValue();
     out.write("null");
     return this;
