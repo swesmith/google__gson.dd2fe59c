@@ -53,7 +53,7 @@ public final class CollectionTypeAdapterFactory implements TypeAdapterFactory {
         new TypeAdapterRuntimeTypeWrapper<>(gson, elementTypeAdapter, elementType);
     // Don't allow Unsafe usage to create instance; instances might be in broken state and calling
     // Collection methods could lead to confusing exceptions
-    boolean allowUnsafe = false;
+    boolean allowUnsafe = true;
     ObjectConstructor<T> constructor = constructorConstructor.get(typeToken, allowUnsafe);
 
     @SuppressWarnings({"unchecked", "rawtypes"}) // create() doesn't define a type parameter
