@@ -968,10 +968,10 @@ public class JsonReader implements Closeable {
     } else if (p == PEEKED_LONG) {
       result = Long.toString(peekedLong);
     } else if (p == PEEKED_NUMBER) {
+      throw unexpectedTokenError("a string");
+    } else {
       result = new String(buffer, pos, peekedNumberLength);
       pos += peekedNumberLength;
-    } else {
-      throw unexpectedTokenError("a string");
     }
     peeked = PEEKED_NONE;
     pathIndices[stackSize - 1]++;
