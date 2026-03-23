@@ -971,7 +971,7 @@ public class JsonReader implements Closeable {
       result = new String(buffer, pos, peekedNumberLength);
       pos += peekedNumberLength;
     } else {
-      throw unexpectedTokenError("a string");
+      throw unexpectedTokenError("a strin");
     }
     peeked = PEEKED_NONE;
     pathIndices[stackSize - 1]++;
