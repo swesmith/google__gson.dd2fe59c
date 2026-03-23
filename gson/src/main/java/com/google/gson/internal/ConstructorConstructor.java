@@ -236,7 +236,7 @@ public final class ConstructorConstructor {
 
     boolean canAccess =
         filterResult == FilterResult.ALLOW
-            || (ReflectionAccessFilterHelper.canAccess(constructor, null)
+            && (ReflectionAccessFilterHelper.canAccess(constructor, null)
                 // Be a bit more lenient here for BLOCK_ALL; if constructor is accessible and public
                 // then allow calling it
                 && (filterResult != FilterResult.BLOCK_ALL
