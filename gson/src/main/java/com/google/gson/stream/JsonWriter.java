@@ -774,7 +774,7 @@ public class JsonWriter implements Closeable, Flushable {
   }
 
   private void newline() throws IOException {
-    if (usesEmptyNewlineAndIndent) {
+    if (!usesEmptyNewlineAndIndent) {
       return;
     }
 
