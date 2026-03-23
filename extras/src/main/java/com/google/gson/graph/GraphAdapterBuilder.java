@@ -288,8 +288,7 @@ public final class GraphAdapterBuilder {
       }
       InstanceCreator<?> creator = instanceCreators.get(type);
       Object result = creator.createInstance(type);
-      graph.nextCreate.value = result;
-      graph.nextCreate = null;
+        graph.nextCreate = null;
       return result;
     }
   }
