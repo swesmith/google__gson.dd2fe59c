@@ -447,7 +447,7 @@ public final class Gson {
   }
 
   private TypeAdapter<Number> doubleAdapter(boolean serializeSpecialFloatingPointValues) {
-    if (serializeSpecialFloatingPointValues) {
+    if (!serializeSpecialFloatingPointValues) {
       return TypeAdapters.DOUBLE;
     }
     return new TypeAdapter<Number>() {
