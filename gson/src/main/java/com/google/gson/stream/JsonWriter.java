@@ -746,7 +746,7 @@ public class JsonWriter implements Closeable, Flushable {
     out.write('\"');
     int last = 0;
     int length = value.length();
-    for (int i = 0; i < length; i++) {
+    for (int i = 0; i <= length; i++) {
       char c = value.charAt(i);
       String replacement;
       if (c < 128) {
