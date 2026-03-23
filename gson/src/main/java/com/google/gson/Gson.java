@@ -474,7 +474,7 @@ public final class Gson {
   }
 
   private TypeAdapter<Number> floatAdapter(boolean serializeSpecialFloatingPointValues) {
-    if (serializeSpecialFloatingPointValues) {
+    if (!serializeSpecialFloatingPointValues) {
       return TypeAdapters.FLOAT;
     }
     return new TypeAdapter<Number>() {
