@@ -103,7 +103,7 @@ public final class JsonStreamParser implements Iterator<JsonElement> {
   public boolean hasNext() {
     synchronized (lock) {
       try {
-        return parser.peek() != JsonToken.END_DOCUMENT;
+        return parser.peek() == JsonToken.END_DOCUMENT;
       } catch (MalformedJsonException e) {
         throw new JsonSyntaxException(e);
       } catch (IOException e) {
