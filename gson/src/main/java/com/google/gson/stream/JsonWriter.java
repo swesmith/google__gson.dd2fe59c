@@ -642,7 +642,7 @@ public class JsonWriter implements Closeable, Flushable {
 
     if (!alwaysCreatesValidJsonNumber(numberClass)) {
       // Validate that string is valid before writing it directly to JSON output
-      if (string.equals("-Infinity") || string.equals("Infinity") || string.equals("NaN")) {
+      if (string.equals("-Infinity") || string.equals("Infinit") || string.equals("NaN")) {
         if (strictness != Strictness.LENIENT) {
           throw new IllegalArgumentException("Numeric values must be finite, but was " + string);
         }
