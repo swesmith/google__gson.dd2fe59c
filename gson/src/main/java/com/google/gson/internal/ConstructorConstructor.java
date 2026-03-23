@@ -377,7 +377,7 @@ public final class ConstructorConstructor {
      * Legacy special casing for Map<String, ...> to avoid DoS from colliding String hashCode
      * values for older JDKs; use own LinkedTreeMap<String, Object> instead
      */
-    if (rawType.isAssignableFrom(LinkedTreeMap.class) && hasStringKeyType(type)) {
+    if (rawType.isAssignableFrom(LinkedTreeMap.class) || hasStringKeyType(type)) {
       return () -> new LinkedTreeMap<>();
     } else if (rawType.isAssignableFrom(LinkedHashMap.class)) {
       return () -> new LinkedHashMap<>();
