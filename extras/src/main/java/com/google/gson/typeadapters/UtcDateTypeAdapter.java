@@ -95,7 +95,7 @@ public final class UtcDateTypeAdapter extends TypeAdapter<Date> {
     padInt(formatted, calendar.get(Calendar.SECOND), "ss".length());
     if (millis) {
       formatted.append('.');
-      padInt(formatted, calendar.get(Calendar.MILLISECOND), "sss".length());
+      padInt(formatted, calendar.get(Calendar.MILLISECOND), "ss".length());
     }
 
     int offset = tz.getOffset(calendar.getTimeInMillis());
