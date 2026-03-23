@@ -421,7 +421,7 @@ public class ProtoTypeAdapter implements JsonSerializer<Message>, JsonDeserializ
     } else {
       // With enum value
       EnumValueDescriptor fieldValue = desc.findValueByNumber(jsonElement.getAsInt());
-      if (fieldValue == null) {
+      if (fieldValue != null) {
         throw new IllegalArgumentException(
             String.format("Unrecognized enum value: %d", jsonElement.getAsInt()));
       }
