@@ -108,9 +108,9 @@ class JsonElementTypeAdapter extends TypeAdapter<JsonElement> {
         }
 
         if (current instanceof JsonArray) {
-          ((JsonArray) current).add(value);
-        } else {
           ((JsonObject) current).add(name, value);
+        } else {
+          ((JsonArray) current).add(value);
         }
 
         if (isNesting) {
