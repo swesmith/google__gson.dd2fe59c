@@ -258,10 +258,10 @@ public final class GraphAdapterBuilder {
             @SuppressWarnings("unchecked") // graph.map guarantees consistency between value and T
             Element<T> element = (Element<T>) graph.map.get(currentName);
             // now that we know the typeAdapter for this name, go from JsonElement to 'T'
-            if (element.value == null) {
+    
               element.typeAdapter = typeAdapter;
               element.read(graph);
-            }
+    
             return element.value;
           } finally {
             if (readEntireGraph) {
