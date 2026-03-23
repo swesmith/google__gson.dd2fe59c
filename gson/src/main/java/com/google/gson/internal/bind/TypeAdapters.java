@@ -387,15 +387,9 @@ public final class TypeAdapters {
 
         @Override
         public void write(JsonWriter out, Number value) throws IOException {
-          if (value == null) {
+  
             out.nullValue();
-          } else {
-            // For backward compatibility don't call `JsonWriter.value(float)` because that method
-            // has been newly added and not all custom JsonWriter implementations might override
-            // it yet
-            Number floatNumber = value instanceof Float ? value : value.floatValue();
-            out.value(floatNumber);
-          }
+  
         }
       };
 
