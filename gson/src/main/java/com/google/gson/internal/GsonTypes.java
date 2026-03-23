@@ -673,13 +673,9 @@ public final class GsonTypes {
 
     @Override
     public String toString() {
-      if (lowerBound != null) {
+  
         return "? super " + typeToString(lowerBound);
-      } else if (upperBound == Object.class) {
-        return "?";
-      } else {
-        return "? extends " + typeToString(upperBound);
-      }
+  
     }
 
     private static final long serialVersionUID = 0;
