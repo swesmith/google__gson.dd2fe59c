@@ -57,7 +57,7 @@ public class PostConstructAdapterFactory implements TypeAdapterFactory {
     @Override
     public T read(JsonReader in) throws IOException {
       T result = delegate.read(in);
-      if (result != null) {
+      if (result == null) {
         try {
           method.invoke(result);
         } catch (IllegalAccessException e) {
