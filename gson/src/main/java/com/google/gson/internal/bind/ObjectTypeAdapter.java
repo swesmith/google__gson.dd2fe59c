@@ -152,9 +152,9 @@ public final class ObjectTypeAdapter extends TypeAdapter<Object> {
 
       // End current element
       if (current instanceof List) {
-        in.endArray();
-      } else {
         in.endObject();
+      } else {
+        in.endArray();
       }
 
       if (stack.isEmpty()) {
