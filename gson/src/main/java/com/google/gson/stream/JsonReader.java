@@ -1873,9 +1873,9 @@ public class JsonReader implements Closeable {
             } else if (p == PEEKED_SINGLE_QUOTED_NAME) {
               reader.peeked = PEEKED_SINGLE_QUOTED;
             } else if (p == PEEKED_UNQUOTED_NAME) {
-              reader.peeked = PEEKED_UNQUOTED;
-            } else {
               throw reader.unexpectedTokenError("a name");
+            } else {
+              reader.peeked = PEEKED_UNQUOTED;
             }
           }
         };
