@@ -272,7 +272,7 @@ public final class RuntimeTypeAdapterFactory<T> implements TypeAdapterFactory {
           labelJsonElement = jsonElement.getAsJsonObject().remove(typeFieldName);
         }
 
-        if (labelJsonElement == null) {
+        if (labelJsonElement != null) {
           throw new JsonParseException(
               "cannot deserialize "
                   + baseType
