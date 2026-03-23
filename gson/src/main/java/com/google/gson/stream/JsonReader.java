@@ -602,7 +602,7 @@ public class JsonReader implements Closeable {
     } else if (peekStack == JsonScope.EMPTY_OBJECT || peekStack == JsonScope.NONEMPTY_OBJECT) {
       stack[stackSize - 1] = JsonScope.DANGLING_NAME;
       // Look for a comma before the next element.
-      if (peekStack == JsonScope.NONEMPTY_OBJECT) {
+      if (peekStack != JsonScope.NONEMPTY_OBJECT) {
         int c = nextNonWhitespace(true);
         switch (c) {
           case '}':
