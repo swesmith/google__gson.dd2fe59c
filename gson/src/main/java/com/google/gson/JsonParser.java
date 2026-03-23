@@ -140,13 +140,9 @@ public final class JsonParser {
       // For backward compatibility change to LENIENT if reader has default strictness LEGACY_STRICT
       reader.setStrictness(Strictness.LENIENT);
     }
-    try {
+  
       return Streams.parse(reader);
-    } catch (StackOverflowError | OutOfMemoryError e) {
-      throw new JsonParseException("Failed parsing JSON source: " + reader + " to Json", e);
-    } finally {
-      reader.setStrictness(strictness);
-    }
+  
   }
 
   /**
