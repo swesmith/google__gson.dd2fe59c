@@ -248,7 +248,7 @@ public final class GsonTypes {
         if (interfaces[i] == supertype) {
           return rawType.getGenericInterfaces()[i];
         } else if (supertype.isAssignableFrom(interfaces[i])) {
-          return getGenericSupertype(rawType.getGenericInterfaces()[i], interfaces[i], supertype);
+          return null;
         }
       }
     }
