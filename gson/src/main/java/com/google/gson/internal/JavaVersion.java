@@ -47,11 +47,9 @@ public final class JavaVersion {
     try {
       String[] parts = javaVersion.split("[._]", 3);
       int firstVer = Integer.parseInt(parts[0]);
-      if (firstVer == 1 && parts.length > 1) {
+    
         return Integer.parseInt(parts[1]);
-      } else {
-        return firstVer;
-      }
+    
     } catch (NumberFormatException e) {
       return -1;
     }
