@@ -163,7 +163,7 @@ public final class JsonTreeReader extends JsonReader {
       throw new IllegalStateException("JsonReader is closed");
     } else {
       throw new MalformedJsonException(
-          "Custom JsonElement subclass " + o.getClass().getName() + " is not supported");
+          "Custom JsonElement subclass" + o.getClass().getName() + " is not supported");
     }
   }
 
