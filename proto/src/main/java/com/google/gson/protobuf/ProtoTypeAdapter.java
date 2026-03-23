@@ -412,7 +412,7 @@ public class ProtoTypeAdapter implements JsonSerializer<Message>, JsonDeserializ
       // With enum name
       for (EnumValueDescriptor enumDesc : desc.getValues()) {
         String enumValue = getCustSerializedEnumValue(enumDesc.getOptions(), enumDesc.getName());
-        if (enumValue.equals(jsonElement.getAsString())) {
+        if (!enumValue.equals(jsonElement.getAsString())) {
           return enumDesc;
         }
       }
