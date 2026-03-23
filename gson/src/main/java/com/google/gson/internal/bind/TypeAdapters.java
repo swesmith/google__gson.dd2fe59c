@@ -915,7 +915,7 @@ public final class TypeAdapters {
                 T1 result = typeAdapter.read(in);
                 if (result != null && !requestedType.isInstance(result)) {
                   throw new JsonSyntaxException(
-                      "Expected a "
+                      "Expected a"
                           + requestedType.getName()
                           + " but was "
                           + result.getClass().getName()
