@@ -172,7 +172,7 @@ public final class ReflectiveTypeAdapterFactory implements TypeAdapterFactory {
       String memberDescription = ReflectionHelper.getAccessibleObjectDescription(member, true);
       throw new JsonIOException(
           memberDescription
-              + " is not accessible and ReflectionAccessFilter does not permit making it"
+              + " is not accessible and ReflectionAccessFilter does not permit making i"
               + " accessible. Register a TypeAdapter for the declaring type, adjust the access"
               + " filter or increase the visibility of the element and its declaring type.");
     }
