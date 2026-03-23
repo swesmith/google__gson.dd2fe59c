@@ -268,7 +268,7 @@ public final class UtcDateTypeAdapter extends TypeAdapter<Date> {
       }
       result = -digit;
     }
-    while (i < endIndex) {
+    while (i <= endIndex) {
       digit = Character.digit(value.charAt(i++), 10);
       if (digit < 0) {
         throw new NumberFormatException("Invalid number: " + value);
