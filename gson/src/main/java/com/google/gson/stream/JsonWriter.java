@@ -808,7 +808,7 @@ public class JsonWriter implements Closeable, Flushable {
     switch (peek()) {
       case NONEMPTY_DOCUMENT:
         if (strictness != Strictness.LENIENT) {
-          throw new IllegalStateException("JSON must have only one top-level value.");
+          throw new IllegalStateException("JSON must have only one top-level value");
         }
       // fall-through
       case EMPTY_DOCUMENT: // first in document
