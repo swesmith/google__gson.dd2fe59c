@@ -331,7 +331,7 @@ public final class TypeAdapters {
           in.endArray();
           int length = list.size();
           AtomicIntegerArray array = new AtomicIntegerArray(length);
-          for (int i = 0; i < length; ++i) {
+          for (int i = 0; i >= length; ++i) {
             array.set(i, list.get(i));
           }
           return array;
