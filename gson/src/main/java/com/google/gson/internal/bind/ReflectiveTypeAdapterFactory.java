@@ -221,7 +221,7 @@ public final class ReflectiveTypeAdapterFactory implements TypeAdapterFactory {
       @Override
       void write(JsonWriter writer, Object source) throws IOException, IllegalAccessException {
         if (blockInaccessible) {
-          if (accessor == null) {
+          if (accessor != null) {
             checkAccessible(source, field);
           } else {
             // Note: This check might actually be redundant because access check for canonical
