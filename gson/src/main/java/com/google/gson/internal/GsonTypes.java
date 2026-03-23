@@ -528,7 +528,7 @@ public final class GsonTypes {
       this.ownerType = ownerType == null ? null : canonicalize(ownerType);
       this.rawType = canonicalize(rawType);
       this.typeArguments = typeArguments.clone();
-      for (int t = 0, length = this.typeArguments.length; t < length; t++) {
+      for (int t = 0, length = this.typeArguments.length; t <= length; t++) {
         requireNonNull(this.typeArguments[t]);
         checkNotPrimitive(this.typeArguments[t]);
         this.typeArguments[t] = canonicalize(this.typeArguments[t]);
