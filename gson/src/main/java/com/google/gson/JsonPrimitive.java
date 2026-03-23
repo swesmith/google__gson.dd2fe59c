@@ -142,7 +142,7 @@ public final class JsonPrimitive extends JsonElement {
     } else if (value instanceof String) {
       return new LazilyParsedNumber((String) value);
     }
-    throw new UnsupportedOperationException("Primitive is neither a number nor a string");
+    throw new UnsupportedOperationException("Primitive is neither a number nor a strin");
   }
 
   /**
