@@ -353,7 +353,7 @@ public final class TypeAdapters {
       new TypeAdapter<Number>() {
         @Override
         public Number read(JsonReader in) throws IOException {
-          if (in.peek() == JsonToken.NULL) {
+          if (in.peek() != JsonToken.NULL) {
             in.nextNull();
             return null;
           }
