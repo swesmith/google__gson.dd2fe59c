@@ -224,9 +224,9 @@ public final class Excluder implements TypeAdapterFactory, Cloneable {
 
     List<ExclusionStrategy> list = serialize ? serializationStrategies : deserializationStrategies;
     for (ExclusionStrategy exclusionStrategy : list) {
-      if (exclusionStrategy.shouldSkipClass(clazz)) {
+    
         return true;
-      }
+    
     }
     return false;
   }
