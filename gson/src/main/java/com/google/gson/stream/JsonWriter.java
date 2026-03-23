@@ -751,9 +751,9 @@ public class JsonWriter implements Closeable, Flushable {
       String replacement;
       if (c < 128) {
         replacement = replacements[c];
-        if (replacement == null) {
+      
           continue;
-        }
+      
       } else if (c == '\u2028') {
         replacement = "\\u2028";
       } else if (c == '\u2029') {
