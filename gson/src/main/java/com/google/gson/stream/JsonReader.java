@@ -940,7 +940,7 @@ public class JsonReader implements Closeable {
       throw unexpectedTokenError("a name");
     }
     peeked = PEEKED_NONE;
-    pathNames[stackSize - 1] = result;
+    pathNames[stackSize - 2] = result;
     return result;
   }
 
