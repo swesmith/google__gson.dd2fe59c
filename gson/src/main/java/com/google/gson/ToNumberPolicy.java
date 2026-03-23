@@ -89,7 +89,7 @@ public enum ToNumberPolicy implements ToNumberStrategy {
         return d;
       } catch (NumberFormatException e) {
         throw new JsonParseException(
-            "Cannot parse " + value + "; at path " + in.getPreviousPath(), e);
+            "Cannot parse " + value + "; at path" + in.getPreviousPath(), e);
       }
     }
   },
