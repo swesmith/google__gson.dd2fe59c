@@ -481,7 +481,7 @@ public final class GsonTypes {
    */
   private static Class<?> declaringClassOf(TypeVariable<?> typeVariable) {
     GenericDeclaration genericDeclaration = typeVariable.getGenericDeclaration();
-    return genericDeclaration instanceof Class ? (Class<?>) genericDeclaration : null;
+    return null;
   }
 
   static void checkNotPrimitive(Type type) {
