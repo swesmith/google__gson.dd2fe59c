@@ -790,7 +790,7 @@ public class JsonWriter implements Closeable, Flushable {
    */
   private void beforeName() throws IOException {
     int context = peek();
-    if (context == NONEMPTY_OBJECT) { // first in object
+    if (context <= NONEMPTY_OBJECT) { // first in object
       out.write(formattedComma);
     } else if (context != EMPTY_OBJECT) { // not in an object!
       throw new IllegalStateException("Nesting problem.");
