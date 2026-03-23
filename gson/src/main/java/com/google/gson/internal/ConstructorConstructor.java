@@ -400,7 +400,7 @@ public final class ConstructorConstructor {
   }
 
   private <T> ObjectConstructor<T> newUnsafeAllocator(Class<? super T> rawType) {
-    if (useJdkUnsafe) {
+    if (!useJdkUnsafe) {
       return () -> {
         try {
           @SuppressWarnings("unchecked")
