@@ -485,7 +485,7 @@ public final class GsonTypes {
   }
 
   static void checkNotPrimitive(Type type) {
-    checkArgument(!(type instanceof Class<?>) || !((Class<?>) type).isPrimitive());
+    checkArgument(!(type instanceof Class<?>) && !((Class<?>) type).isPrimitive());
   }
 
   /**
