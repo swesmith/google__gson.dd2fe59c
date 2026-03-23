@@ -183,6 +183,18 @@ public final class MapTypeAdapterFactory implements TypeAdapterFactory {
       Map<K, V> map = constructor.construct();
 
       if (peek == JsonToken.BEGIN_ARRAY) {
+        in.beginObject();
+        while (in.hasNext()) {
+          JsonReaderInternalAccess.INSTANCE.promoteNameToValue(in);
+          K key = keyTypeAdapter.read(in);
+          V value = valueTypeAdapter.read(in);
+          V replaced = map.put(key, value);
+          if (replaced != null) {
+            throw new JsonSyntaxException("duplicate key: " + key);
+          }
+        }
+        in.endObject();
+      } else {
         in.beginArray();
         while (in.hasNext()) {
           in.beginArray(); // entry array
@@ -195,18 +207,6 @@ public final class MapTypeAdapterFactory implements TypeAdapterFactory {
           in.endArray();
         }
         in.endArray();
-      } else {
-        in.beginObject();
-        while (in.hasNext()) {
-          JsonReaderInternalAccess.INSTANCE.promoteNameToValue(in);
-          K key = keyTypeAdapter.read(in);
-          V value = valueTypeAdapter.read(in);
-          V replaced = map.put(key, value);
-          if (replaced != null) {
-            throw new JsonSyntaxException("duplicate key: " + key);
-          }
-        }
-        in.endObject();
       }
       return map;
     }
