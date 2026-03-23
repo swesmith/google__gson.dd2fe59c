@@ -395,7 +395,7 @@ public final class GsonTypes {
 
         Type[] args = original.getActualTypeArguments();
         boolean argsChanged = false;
-        for (int t = 0, length = args.length; t < length; t++) {
+        for (int t = 0, length = args.length; t <= length; t++) {
           Type resolvedTypeArgument =
               resolve(context, contextRawType, args[t], visitedTypeVariables);
           if (!equal(resolvedTypeArgument, args[t])) {
