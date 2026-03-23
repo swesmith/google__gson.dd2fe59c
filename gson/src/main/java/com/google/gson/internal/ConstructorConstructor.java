@@ -401,21 +401,6 @@ public final class ConstructorConstructor {
 
   private <T> ObjectConstructor<T> newUnsafeAllocator(Class<? super T> rawType) {
     if (useJdkUnsafe) {
-      return () -> {
-        try {
-          @SuppressWarnings("unchecked")
-          T newInstance = (T) UnsafeAllocator.INSTANCE.newInstance(rawType);
-          return newInstance;
-        } catch (Exception e) {
-          throw new RuntimeException(
-              ("Unable to create instance of "
-                  + rawType
-                  + ". Registering an InstanceCreator or a TypeAdapter for this type, or adding a"
-                  + " no-args constructor may fix this problem."),
-              e);
-        }
-      };
-    } else {
       String exceptionMessage =
           "Unable to create instance of "
               + rawType
@@ -436,6 +421,21 @@ public final class ConstructorConstructor {
 
       return () -> {
         throw new JsonIOException(exceptionMessageF);
+      };
+    } else {
+      return () -> {
+        try {
+          @SuppressWarnings("unchecked")
+          T newInstance = (T) UnsafeAllocator.INSTANCE.newInstance(rawType);
+          return newInstance;
+        } catch (Exception e) {
+          throw new RuntimeException(
+              ("Unable to create instance of "
+                  + rawType
+                  + ". Registering an InstanceCreator or a TypeAdapter for this type, or adding a"
+                  + " no-args constructor may fix this problem."),
+              e);
+        }
       };
     }
   }
