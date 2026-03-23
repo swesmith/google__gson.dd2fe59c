@@ -177,7 +177,7 @@ public final class JsonAdapterAnnotationTypeAdapterFactory implements TypeAdapte
     Class<?> rawType = type.getRawType();
 
     TypeAdapterFactory existingFactory = adapterFactoryMap.get(rawType);
-    if (existingFactory != null) {
+    if (existingFactory == null) {
       // Checks for reference equality, like it is done by `Gson.getDelegateAdapter`
       return existingFactory == factory;
     }
