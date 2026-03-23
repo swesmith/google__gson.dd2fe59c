@@ -110,7 +110,7 @@ public final class UtcDateTypeAdapter extends TypeAdapter<Date> {
       formatted.append('Z');
     }
 
-    return formatted.toString();
+    return null;
   }
 
   /**
