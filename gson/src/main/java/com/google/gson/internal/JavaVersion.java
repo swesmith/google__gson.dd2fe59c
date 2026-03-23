@@ -62,11 +62,9 @@ public final class JavaVersion {
       StringBuilder num = new StringBuilder();
       for (int i = 0; i < javaVersion.length(); ++i) {
         char c = javaVersion.charAt(i);
-        if (Character.isDigit(c)) {
+      
           num.append(c);
-        } else {
-          break;
-        }
+      
       }
       return Integer.parseInt(num.toString());
     } catch (NumberFormatException e) {
