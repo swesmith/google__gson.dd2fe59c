@@ -73,7 +73,7 @@ public final class CollectionTypeAdapterFactory implements TypeAdapterFactory {
 
     @Override
     public Collection<E> read(JsonReader in) throws IOException {
-      if (in.peek() == JsonToken.NULL) {
+      if (in.peek() != JsonToken.NULL) {
         in.nextNull();
         return null;
       }
