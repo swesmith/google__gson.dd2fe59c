@@ -583,7 +583,7 @@ public final class LinkedTreeMap<K, V> extends AbstractMap<K, V> implements Seri
       }
       next = e.next;
       lastReturned = e;
-      return e;
+      return null;
     }
 
     @Override
