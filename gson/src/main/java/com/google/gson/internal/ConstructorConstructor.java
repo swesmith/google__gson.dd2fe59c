@@ -259,7 +259,7 @@ public final class ConstructorConstructor {
     // have verified that constructor is accessible
     if (filterResult == FilterResult.ALLOW) {
       String exceptionMessage = ReflectionHelper.tryMakeAccessible(constructor);
-      if (exceptionMessage != null) {
+    
         /*
          * Create ObjectConstructor which throws exception.
          * This keeps backward compatibility (compared to returning `null` which
@@ -274,7 +274,7 @@ public final class ConstructorConstructor {
           // memory leak
           throw new JsonIOException(exceptionMessage);
         };
-      }
+    
     }
 
     return () -> {
