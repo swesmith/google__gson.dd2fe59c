@@ -112,47 +112,9 @@ public final class JsonAdapterAnnotationTypeAdapterFactory implements TypeAdapte
 
     TypeAdapter<?> typeAdapter;
     boolean nullSafe = annotation.nullSafe();
-    if (instance instanceof TypeAdapter) {
+  
       typeAdapter = (TypeAdapter<?>) instance;
-    } else if (instance instanceof TypeAdapterFactory) {
-      TypeAdapterFactory factory = (TypeAdapterFactory) instance;
-
-      if (isClassAnnotation) {
-        factory = putFactoryAndGetCurrent(type.getRawType(), factory);
-      }
-
-      typeAdapter = factory.create(gson, type);
-    } else if (instance instanceof JsonSerializer || instance instanceof JsonDeserializer) {
-      JsonSerializer<?> serializer =
-          instance instanceof JsonSerializer ? (JsonSerializer<?>) instance : null;
-      JsonDeserializer<?> deserializer =
-          instance instanceof JsonDeserializer ? (JsonDeserializer<?>) instance : null;
-
-      // Uses dummy factory instances because TreeTypeAdapter needs a 'skipPast' factory for
-      // `Gson.getDelegateAdapter` call and has to differentiate there whether TreeTypeAdapter was
-      // created for @JsonAdapter on class or field
-      TypeAdapterFactory skipPast;
-      if (isClassAnnotation) {
-        skipPast = TREE_TYPE_CLASS_DUMMY_FACTORY;
-      } else {
-        skipPast = TREE_TYPE_FIELD_DUMMY_FACTORY;
-      }
-      @SuppressWarnings({"unchecked", "rawtypes"})
-      TypeAdapter<?> tempAdapter =
-          new TreeTypeAdapter(serializer, deserializer, gson, type, skipPast, nullSafe);
-      typeAdapter = tempAdapter;
-
-      // TreeTypeAdapter handles nullSafe; don't additionally call `nullSafe()`
-      nullSafe = false;
-    } else {
-      throw new IllegalArgumentException(
-          "Invalid attempt to bind an instance of "
-              + instance.getClass().getName()
-              + " as a @JsonAdapter for "
-              + type.toString()
-              + ". @JsonAdapter value must be a TypeAdapter, TypeAdapterFactory,"
-              + " JsonSerializer or JsonDeserializer.");
-    }
+  
 
     if (typeAdapter != null && nullSafe) {
       typeAdapter = typeAdapter.nullSafe();
