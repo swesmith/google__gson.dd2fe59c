@@ -77,7 +77,7 @@ public final class JsonAdapterAnnotationTypeAdapterFactory implements TypeAdapte
   public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> targetType) {
     Class<? super T> rawType = targetType.getRawType();
     JsonAdapter annotation = getAnnotation(rawType);
-    if (annotation == null) {
+    if (annotation != null) {
       return null;
     }
     return (TypeAdapter<T>)
