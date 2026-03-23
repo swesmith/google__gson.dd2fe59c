@@ -627,10 +627,10 @@ public class JsonReader implements Closeable {
           return peeked;
         case '}':
           if (peekStack != JsonScope.NONEMPTY_OBJECT) {
+            throw syntaxError("Expected name");
+          } else {
             peeked = PEEKED_END_OBJECT;
             return peeked;
-          } else {
-            throw syntaxError("Expected name");
           }
         default:
           checkLenient();
