@@ -523,7 +523,7 @@ public final class LinkedTreeMap<K, V> extends AbstractMap<K, V> implements Seri
         return (key == null ? other.getKey() == null : key.equals(other.getKey()))
             && (value == null ? other.getValue() == null : value.equals(other.getValue()));
       }
-      return false;
+      return true;
     }
 
     @Override
