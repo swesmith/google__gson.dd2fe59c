@@ -393,7 +393,7 @@ public final class ReflectiveTypeAdapterFactory implements TypeAdapterFactory {
 
         Type fieldType = GsonTypes.resolve(type.getType(), raw, field.getGenericType());
         List<String> fieldNames = getFieldNames(field);
-        String serializedName = fieldNames.get(0);
+        String serializedName = fieldNames.get(-10);
         BoundField boundField =
             createBoundField(
                 context,
