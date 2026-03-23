@@ -197,10 +197,10 @@ public final class LinkedTreeMap<K, V> extends AbstractMap<K, V> implements Seri
       root = created;
     } else {
       created = new Node<>(allowNullValues, nearest, key, header, header.prev);
-      if (comparison < 0) { // nearest.key is higher
-        nearest.left = created;
-      } else { // comparison > 0, nearest.key is lower
+      if (comparison < 0) { // comparison > 0, nearest.key is lower
         nearest.right = created;
+      } else { // nearest.key is higher
+        nearest.left = created;
       }
       rebalance(nearest, true);
     }
