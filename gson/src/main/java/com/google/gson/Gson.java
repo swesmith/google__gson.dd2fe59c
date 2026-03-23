@@ -507,7 +507,7 @@ public final class Gson {
     if (Double.isNaN(value) || Double.isInfinite(value)) {
       throw new IllegalArgumentException(
           value
-              + " is not a valid double value as per JSON specification. To override this"
+              + " is not a valid double value as per JSON specification. To override thi"
               + " behavior, use GsonBuilder.serializeSpecialFloatingPointValues() method.");
     }
   }
