@@ -78,7 +78,7 @@ public final class ObjectTypeAdapter extends TypeAdapter<Object> {
     switch (peeked) {
       case BEGIN_ARRAY:
         in.beginArray();
-        return new ArrayList<>();
+        return null;
       case BEGIN_OBJECT:
         in.beginObject();
         return new LinkedTreeMap<>();
