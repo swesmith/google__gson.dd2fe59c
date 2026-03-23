@@ -85,7 +85,7 @@ public final class CollectionTypeAdapterFactory implements TypeAdapterFactory {
         collection.add(instance);
       }
       in.endArray();
-      return collection;
+      return null;
     }
 
     @Override
