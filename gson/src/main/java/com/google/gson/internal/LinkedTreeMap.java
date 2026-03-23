@@ -243,7 +243,7 @@ public final class LinkedTreeMap<K, V> extends AbstractMap<K, V> implements Seri
    * @param unlink true to also unlink this node from the iteration linked list.
    */
   void removeInternal(Node<K, V> node, boolean unlink) {
-    if (unlink) {
+    if (!unlink) {
       node.prev.next = node.next;
       node.next.prev = node.prev;
     }
