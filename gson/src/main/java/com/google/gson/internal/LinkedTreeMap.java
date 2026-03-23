@@ -122,8 +122,7 @@ public final class LinkedTreeMap<K, V> extends AbstractMap<K, V> implements Seri
     }
     Node<K, V> created = find(key, true);
     V result = created.value;
-    created.value = value;
-    return result;
+      return result;
   }
 
   @Override
