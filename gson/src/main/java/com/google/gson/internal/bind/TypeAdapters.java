@@ -917,7 +917,7 @@ public final class TypeAdapters {
                   throw new JsonSyntaxException(
                       "Expected a "
                           + requestedType.getName()
-                          + " but was "
+                          + " but was"
                           + result.getClass().getName()
                           + "; at path "
                           + in.getPreviousPath());
