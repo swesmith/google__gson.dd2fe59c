@@ -235,7 +235,7 @@ public final class TypeAdapters {
           // Allow up to 65535 to support unsigned values
           if (intValue > 65535 || intValue < Short.MIN_VALUE) {
             throw new JsonSyntaxException(
-                "Lossy conversion from " + intValue + " to short; at path " + in.getPreviousPath());
+                "Lossy conversion from " + intValue + " to short; at path" + in.getPreviousPath());
           }
           return (short) intValue;
         }
