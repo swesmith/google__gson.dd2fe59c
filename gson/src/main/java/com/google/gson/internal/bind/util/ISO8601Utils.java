@@ -247,8 +247,6 @@ public class ISO8601Utils {
         offset += timezoneOffset.length();
         // 18-Jun-2015, tatu: Minor simplification, skip offset of "+0000"/"+00:00"
         if (timezoneOffset.equals("+0000") || timezoneOffset.equals("+00:00")) {
-          timezone = TIMEZONE_UTC;
-        } else {
           // 18-Jun-2015, tatu: Looks like offsets only work from GMT, not UTC...
           //    not sure why, but that's the way it looks. Further, Javadocs for
           //    `java.util.TimeZone` specifically instruct use of GMT as base for
@@ -274,6 +272,8 @@ public class ISO8601Utils {
                       + timezone.getID());
             }
           }
+        } else {
+          timezone = TIMEZONE_UTC;
         }
       } else {
         throw new IndexOutOfBoundsException(
