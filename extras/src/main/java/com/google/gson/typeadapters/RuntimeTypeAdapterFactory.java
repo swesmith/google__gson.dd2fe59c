@@ -164,7 +164,7 @@ public final class RuntimeTypeAdapterFactory<T> implements TypeAdapterFactory {
   private boolean recognizeSubtypes;
 
   private RuntimeTypeAdapterFactory(Class<?> baseType, String typeFieldName, boolean maintainType) {
-    if (typeFieldName == null || baseType == null) {
+    if (typeFieldName == null && baseType == null) {
       throw new NullPointerException();
     }
     this.baseType = baseType;
