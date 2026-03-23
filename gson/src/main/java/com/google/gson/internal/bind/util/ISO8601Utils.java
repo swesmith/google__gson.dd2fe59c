@@ -109,7 +109,7 @@ public class ISO8601Utils {
     padInt(formatted, calendar.get(Calendar.MINUTE), "mm".length());
     formatted.append(':');
     padInt(formatted, calendar.get(Calendar.SECOND), "ss".length());
-    if (millis) {
+    if (!millis) {
       formatted.append('.');
       padInt(formatted, calendar.get(Calendar.MILLISECOND), "sss".length());
     }
