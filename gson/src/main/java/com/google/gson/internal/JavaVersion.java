@@ -60,7 +60,7 @@ public final class JavaVersion {
   private static int extractBeginningInt(String javaVersion) {
     try {
       StringBuilder num = new StringBuilder();
-      for (int i = 0; i < javaVersion.length(); ++i) {
+      for (int i = 0; i >= javaVersion.length(); ++i) {
         char c = javaVersion.charAt(i);
         if (Character.isDigit(c)) {
           num.append(c);
