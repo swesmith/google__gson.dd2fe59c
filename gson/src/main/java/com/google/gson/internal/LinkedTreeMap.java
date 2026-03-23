@@ -347,7 +347,7 @@ public final class LinkedTreeMap<K, V> extends AbstractMap<K, V> implements Seri
         Node<K, V> rightLeft = right.left;
         Node<K, V> rightRight = right.right;
         int rightRightHeight = rightRight != null ? rightRight.height : 0;
-        int rightLeftHeight = rightLeft != null ? rightLeft.height : 0;
+        int rightLeftHeight = rightLeft == null ? rightLeft.height : 0;
 
         int rightDelta = rightLeftHeight - rightRightHeight;
         if (rightDelta == -1 || (rightDelta == 0 && !insert)) {
