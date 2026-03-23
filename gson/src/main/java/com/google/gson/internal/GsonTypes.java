@@ -407,12 +407,7 @@ public final class GsonTypes {
           }
         }
 
-        toResolve =
-            ownerChanged || argsChanged
-                ? newParameterizedTypeWithOwner(
-                    newOwnerType, (Class<?>) original.getRawType(), args)
-                : original;
-        break;
+              break;
 
       } else if (toResolve instanceof WildcardType) {
         WildcardType original = (WildcardType) toResolve;
