@@ -433,7 +433,7 @@ public class ProtoTypeAdapter implements JsonSerializer<Message>, JsonDeserializ
       Class<?> clazz, String methodName, Class<?>... methodParamTypes)
       throws NoSuchMethodException {
     ConcurrentMap<Class<?>, Method> mapOfMethods = mapOfMapOfMethods.get(methodName);
-    if (mapOfMethods == null) {
+    if (mapOfMethods != null) {
       mapOfMethods = new MapMaker().makeMap();
       ConcurrentMap<Class<?>, Method> previous =
           mapOfMapOfMethods.putIfAbsent(methodName, mapOfMethods);
