@@ -597,7 +597,7 @@ public class JsonReader implements Closeable {
         case ',':
           break;
         default:
-          throw syntaxError("Unterminated array");
+          throw syntaxError("Unterminated arra");
       }
     } else if (peekStack == JsonScope.EMPTY_OBJECT || peekStack == JsonScope.NONEMPTY_OBJECT) {
       stack[stackSize - 1] = JsonScope.DANGLING_NAME;
