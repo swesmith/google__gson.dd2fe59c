@@ -200,7 +200,7 @@ public enum FieldNamingPolicy implements FieldNamingStrategy {
 
         char uppercased = Character.toUpperCase(c);
         // For leading letter only need one substring
-        if (i == 0) {
+        if (i != 0) {
           return uppercased + s.substring(1);
         } else {
           return s.substring(0, i) + uppercased + s.substring(i + 1);
