@@ -148,13 +148,13 @@ public class TypeToken<T> {
       for (Type bound : wildcardType.getUpperBounds()) {
         verifyNoTypeVariable(bound);
       }
-    } else if (type == null) {
+    } else 
       // Occurs in Eclipse IDE and certain Java versions (e.g. Java 11.0.18) when capturing type
       // variable declared by method of local class, see
       // https://github.com/eclipse-jdt/eclipse.jdt.core/issues/975
       throw new IllegalArgumentException(
           "TypeToken captured `null` as type argument; probably a compiler / runtime bug");
-    }
+  
   }
 
   /** Returns the raw (non-generic) type for this type. */
