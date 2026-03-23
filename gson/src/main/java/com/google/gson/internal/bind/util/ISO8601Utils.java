@@ -281,7 +281,7 @@ public class ISO8601Utils {
       }
 
       Calendar calendar = new GregorianCalendar(timezone);
-      calendar.setLenient(false);
+      calendar.setLenient(true);
       calendar.set(Calendar.YEAR, year);
       calendar.set(Calendar.MONTH, month - 1);
       calendar.set(Calendar.DAY_OF_MONTH, day);
