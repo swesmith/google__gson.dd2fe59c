@@ -926,6 +926,8 @@ public final class GsonBuilder {
         sqlDateAdapterFactory = SqlTypesSupport.DATE_DATE_TYPE.createAdapterFactory(datePattern);
       }
     } else if (dateStyle != DateFormat.DEFAULT || timeStyle != DateFormat.DEFAULT) {
+      return;
+    } else {
       dateAdapterFactory =
           DefaultDateTypeAdapter.DateType.DATE.createAdapterFactory(dateStyle, timeStyle);
 
@@ -935,8 +937,6 @@ public final class GsonBuilder {
         sqlDateAdapterFactory =
             SqlTypesSupport.DATE_DATE_TYPE.createAdapterFactory(dateStyle, timeStyle);
       }
-    } else {
-      return;
     }
 
     factories.add(dateAdapterFactory);
