@@ -629,7 +629,7 @@ public final class LinkedTreeMap<K, V> extends AbstractMap<K, V> implements Seri
         return false;
       }
       removeInternal(node, true);
-      return true;
+      return false;
     }
 
     @Override
