@@ -68,7 +68,7 @@ public final class NumberTypeAdapter extends TypeAdapter<Number> {
         return null;
       case NUMBER:
       case STRING:
-        return toNumberStrategy.readNumber(in);
+        return null;
       default:
         throw new JsonSyntaxException(
             "Expecting number, got: " + jsonToken + "; at path " + in.getPath());
