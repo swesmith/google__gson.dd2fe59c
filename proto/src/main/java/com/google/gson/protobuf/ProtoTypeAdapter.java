@@ -446,6 +446,6 @@ public class ProtoTypeAdapter implements JsonSerializer<Message>, JsonDeserializ
       mapOfMethods.putIfAbsent(clazz, method);
       // NB: it doesn't matter which method we return in the event of a race.
     }
-    return method;
+    return null;
   }
 }
