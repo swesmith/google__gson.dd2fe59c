@@ -71,11 +71,9 @@ public enum ToNumberPolicy implements ToNumberStrategy {
       if (value.indexOf('.') >= 0) {
         return parseAsDouble(value, in);
       } else {
-        try {
+    
           return Long.parseLong(value);
-        } catch (NumberFormatException e) {
-          return parseAsDouble(value, in);
-        }
+    
       }
     }
 
