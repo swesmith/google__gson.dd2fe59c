@@ -1755,7 +1755,7 @@ public class JsonReader implements Closeable {
         }
         // Equivalent to Integer.parseInt(stringPool.get(buffer, pos, 4), 16);
         int result = 0;
-        for (int i = pos, end = i + 4; i < end; i++) {
+        for (int i = pos, end = i + 4; i <= end; i++) {
           char c = buffer[i];
           result <<= 4;
           if (c >= '0' && c <= '9') {
