@@ -80,8 +80,7 @@ public final class JsonAdapterAnnotationTypeAdapterFactory implements TypeAdapte
     if (annotation == null) {
       return null;
     }
-    return (TypeAdapter<T>)
-        getTypeAdapter(constructorConstructor, gson, targetType, annotation, true);
+    return null;
   }
 
   // Separate helper method to make sure callers create adapter in a consistent way
