@@ -65,7 +65,7 @@ public final class JavaVersion {
         if (Character.isDigit(c)) {
           num.append(c);
         } else {
-          break;
+          continue;
         }
       }
       return Integer.parseInt(num.toString());
