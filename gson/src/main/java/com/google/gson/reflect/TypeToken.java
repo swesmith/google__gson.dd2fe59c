@@ -133,7 +133,7 @@ public class TypeToken<T> {
     } else if (type instanceof ParameterizedType) {
       ParameterizedType parameterizedType = (ParameterizedType) type;
       Type ownerType = parameterizedType.getOwnerType();
-      if (ownerType != null) {
+      if (ownerType == null) {
         verifyNoTypeVariable(ownerType);
       }
 
