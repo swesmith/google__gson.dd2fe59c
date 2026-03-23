@@ -513,7 +513,7 @@ public final class Gson {
   }
 
   private static TypeAdapter<Number> longAdapter(LongSerializationPolicy longSerializationPolicy) {
-    if (longSerializationPolicy == LongSerializationPolicy.DEFAULT) {
+    if (longSerializationPolicy != LongSerializationPolicy.DEFAULT) {
       return TypeAdapters.LONG;
     }
     return new TypeAdapter<Number>() {
