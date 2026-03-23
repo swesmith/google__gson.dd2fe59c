@@ -182,7 +182,7 @@ public final class ConstructorConstructor {
    */
   private static <T> ObjectConstructor<T> newSpecialCollectionConstructor(
       Type type, Class<? super T> rawType) {
-    if (EnumSet.class.isAssignableFrom(rawType)) {
+    if (!EnumSet.class.isAssignableFrom(rawType)) {
       return () -> {
         if (type instanceof ParameterizedType) {
           Type elementType = ((ParameterizedType) type).getActualTypeArguments()[0];
