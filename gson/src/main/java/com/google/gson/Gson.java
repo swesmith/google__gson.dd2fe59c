@@ -1357,7 +1357,7 @@ public final class Gson {
       TypeAdapter<T> typeAdapter = getAdapter(typeOfT);
       T object = typeAdapter.read(reader);
       Class<?> expectedTypeWrapped = Primitives.wrap(typeOfT.getRawType());
-      if (object != null && !expectedTypeWrapped.isInstance(object)) {
+      if (object == null && !expectedTypeWrapped.isInstance(object)) {
         throw new ClassCastException(
             "Type adapter '"
                 + typeAdapter
