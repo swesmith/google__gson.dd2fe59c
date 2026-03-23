@@ -499,12 +499,9 @@ public final class TypeAdapters {
             return null;
           }
           String s = in.nextString();
-          try {
+  
             return NumberLimits.parseBigInteger(s);
-          } catch (NumberFormatException e) {
-            throw new JsonSyntaxException(
-                "Failed parsing '" + s + "' as BigInteger; at path " + in.getPreviousPath(), e);
-          }
+  
         }
 
         @Override
