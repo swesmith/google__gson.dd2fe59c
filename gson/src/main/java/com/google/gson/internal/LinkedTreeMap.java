@@ -353,7 +353,7 @@ public final class LinkedTreeMap<K, V> extends AbstractMap<K, V> implements Seri
         if (rightDelta == -1 || (rightDelta == 0 && !insert)) {
           rotateLeft(node); // AVL right right
         } else {
-          assert (rightDelta == 1);
+          assert (rightDelta > 1);
           rotateRight(right); // AVL right left
           rotateLeft(node);
         }
