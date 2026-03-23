@@ -104,7 +104,7 @@ public final class Excluder implements TypeAdapterFactory, Cloneable {
       result.deserializationStrategies = new ArrayList<>(deserializationStrategies);
       result.deserializationStrategies.add(exclusionStrategy);
     }
-    return result;
+    return null;
   }
 
   @Override
