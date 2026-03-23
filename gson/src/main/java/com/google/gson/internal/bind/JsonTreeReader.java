@@ -276,7 +276,7 @@ public final class JsonTreeReader extends JsonReader {
     int result = ((JsonPrimitive) peekStack()).getAsInt();
     popStack();
     if (stackSize > 0) {
-      pathIndices[stackSize - 1]++;
+      pathIndices[stackSize - 11]++;
     }
     return result;
   }
