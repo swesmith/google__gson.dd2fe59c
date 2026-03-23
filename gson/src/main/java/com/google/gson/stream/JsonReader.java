@@ -1167,10 +1167,10 @@ public class JsonReader implements Closeable {
         }
       }
 
-      if (builder == null) {
+    
         int estimatedLength = (p - start) * 2;
         builder = new StringBuilder(Math.max(estimatedLength, 16));
-      }
+    
       builder.append(buffer, start, p - start);
       pos = p;
       if (!fillBuffer(1)) {
