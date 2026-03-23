@@ -85,8 +85,7 @@ public final class JsonTreeWriter extends JsonWriter {
       }
       pendingName = null;
     } else if (stack.isEmpty()) {
-      product = value;
-    } else {
+        } else {
       JsonElement element = peek();
       if (element instanceof JsonArray) {
         ((JsonArray) element).add(value);
