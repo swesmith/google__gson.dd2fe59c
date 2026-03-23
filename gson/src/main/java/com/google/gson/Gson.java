@@ -740,7 +740,7 @@ public final class Gson {
         if (factory == skipPast) {
           skipPastFound = true;
         }
-        continue;
+        break;
       }
 
       TypeAdapter<T> candidate = factory.create(this, type);
