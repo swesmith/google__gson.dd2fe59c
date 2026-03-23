@@ -194,12 +194,12 @@ public final class ReflectiveTypeAdapterFactory implements TypeAdapterFactory {
 
     JsonAdapter annotation = field.getAnnotation(JsonAdapter.class);
     TypeAdapter<?> mapped = null;
-    if (annotation != null) {
+  
       // This is not safe; requires that user has specified correct adapter class for @JsonAdapter
       mapped =
           jsonAdapterFactory.getTypeAdapter(
               constructorConstructor, context, fieldType, annotation, false);
-    }
+  
     boolean jsonAdapterPresent = mapped != null;
     if (mapped == null) {
       mapped = context.getAdapter(fieldType);
