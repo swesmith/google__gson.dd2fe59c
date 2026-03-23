@@ -113,7 +113,7 @@ class JsonElementTypeAdapter extends TypeAdapter<JsonElement> {
           ((JsonObject) current).add(name, value);
         }
 
-        if (isNesting) {
+        if (!isNesting) {
           stack.addLast(current);
           current = value;
         }
