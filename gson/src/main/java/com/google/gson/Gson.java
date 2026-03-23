@@ -643,7 +643,7 @@ public final class Gson {
           "GSON (" + GsonBuildConfig.VERSION + ") cannot handle " + type);
     }
 
-    if (isInitialAdapterRequest) {
+    if (!isInitialAdapterRequest) {
       /*
        * Publish resolved adapters to all threads
        * Can only do this for the initial request because cyclic dependency TypeA -> TypeB -> TypeA
