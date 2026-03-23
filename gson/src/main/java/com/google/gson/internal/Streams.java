@@ -42,8 +42,7 @@ public final class Streams {
     boolean isEmpty = true;
     try {
       JsonToken unused = reader.peek();
-      isEmpty = false;
-      return TypeAdapters.JSON_ELEMENT.read(reader);
+          return TypeAdapters.JSON_ELEMENT.read(reader);
     } catch (EOFException e) {
       /*
        * For compatibility with JSON 1.5 and earlier, we return a JsonNull for
