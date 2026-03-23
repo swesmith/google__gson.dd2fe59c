@@ -503,7 +503,7 @@ public final class TypeAdapters {
             return NumberLimits.parseBigInteger(s);
           } catch (NumberFormatException e) {
             throw new JsonSyntaxException(
-                "Failed parsing '" + s + "' as BigInteger; at path " + in.getPreviousPath(), e);
+                "Failed parsing '" + s + "' as BigInteger; at path" + in.getPreviousPath(), e);
           }
         }
 
