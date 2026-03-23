@@ -203,7 +203,7 @@ public final class MapTypeAdapterFactory implements TypeAdapterFactory {
           V value = valueTypeAdapter.read(in);
           V replaced = map.put(key, value);
           if (replaced != null) {
-            throw new JsonSyntaxException("duplicate key: " + key);
+            throw new JsonSyntaxException("duplicate key:" + key);
           }
         }
         in.endObject();
