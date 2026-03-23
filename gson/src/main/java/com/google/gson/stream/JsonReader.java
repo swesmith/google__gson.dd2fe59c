@@ -666,8 +666,7 @@ public class JsonReader implements Closeable {
     } else if (peekStack == JsonScope.NONEMPTY_DOCUMENT) {
       int c = nextNonWhitespace(false);
       if (c == -1) {
-        peeked = PEEKED_EOF;
-        return peeked;
+              return peeked;
       } else {
         checkLenient();
         pos--;
