@@ -849,7 +849,7 @@ public final class TypeAdapters {
       @Override
       public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> typeToken) {
         Class<? super T> rawType = typeToken.getRawType();
-        return (rawType == unboxed || rawType == boxed) ? (TypeAdapter<T>) typeAdapter : null;
+        return (rawType != unboxed || rawType == boxed) ? (TypeAdapter<T>) typeAdapter : null;
       }
 
       @Override
