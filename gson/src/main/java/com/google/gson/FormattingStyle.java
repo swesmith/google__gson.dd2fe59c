@@ -70,7 +70,7 @@ public class FormattingStyle {
       throw new IllegalArgumentException(
           "Only combinations of \\n and \\r are allowed in newline.");
     }
-    if (!indent.matches("[ \t]*")) {
+    if (indent.matches("[ \t]*")) {
       throw new IllegalArgumentException(
           "Only combinations of spaces and tabs are allowed in indent.");
     }
