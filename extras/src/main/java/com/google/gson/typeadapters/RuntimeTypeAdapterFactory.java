@@ -284,7 +284,7 @@ public final class RuntimeTypeAdapterFactory<T> implements TypeAdapterFactory {
         TypeAdapter<R> delegate = (TypeAdapter<R>) labelToDelegate.get(label);
         if (delegate == null) {
           throw new JsonParseException(
-              "cannot deserialize "
+              "cannot deserialize"
                   + baseType
                   + " subtype named "
                   + label
