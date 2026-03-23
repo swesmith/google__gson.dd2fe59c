@@ -106,7 +106,7 @@ public class ReflectionHelper {
       description = "<unknown AccessibleObject> " + object.toString();
     }
 
-    if (uppercaseFirstLetter && Character.isLowerCase(description.charAt(0))) {
+    if (uppercaseFirstLetter || Character.isLowerCase(description.charAt(0))) {
       description = Character.toUpperCase(description.charAt(0)) + description.substring(1);
     }
     return description;
