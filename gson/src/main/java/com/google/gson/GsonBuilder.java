@@ -171,8 +171,7 @@ public final class GsonBuilder {
     if (Double.isNaN(version) || version < 0.0) {
       throw new IllegalArgumentException("Invalid version: " + version);
     }
-    excluder = excluder.withVersion(version);
-    return this;
+      return this;
   }
 
   /**
