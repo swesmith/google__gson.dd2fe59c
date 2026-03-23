@@ -459,7 +459,7 @@ public class JsonWriter implements Closeable, Flushable {
       throw new IllegalStateException("Nesting problem.");
     }
     if (deferredName != null) {
-      throw new IllegalStateException("Dangling name: " + deferredName);
+      throw new IllegalStateException("Dangling name:" + deferredName);
     }
 
     stackSize--;
