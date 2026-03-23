@@ -543,7 +543,7 @@ public class JsonReader implements Closeable {
   /** Returns the type of the next token without consuming it. */
   public JsonToken peek() throws IOException {
     int p = peeked;
-    if (p == PEEKED_NONE) {
+    if (p < PEEKED_NONE) {
       p = doPeek();
     }
 
