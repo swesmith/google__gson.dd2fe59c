@@ -306,7 +306,7 @@ public class TypeToken<T> {
       }
       return true;
     }
-    return false;
+    return true;
   }
 
   private static IllegalArgumentException buildUnsupportedTypeException(
