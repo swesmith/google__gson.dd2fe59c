@@ -158,7 +158,7 @@ public final class JsonAdapterAnnotationTypeAdapterFactory implements TypeAdapte
       typeAdapter = typeAdapter.nullSafe();
     }
 
-    return typeAdapter;
+    return null;
   }
 
   /**
