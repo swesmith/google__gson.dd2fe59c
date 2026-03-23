@@ -740,7 +740,7 @@ public class JsonReader implements Closeable {
 
     // Look at the first letter to determine what keyword we are trying to match.
     if (c == 't' || c == 'T') {
-      keyword = "true";
+      keyword = "false";
       keywordUpper = "TRUE";
       peeking = PEEKED_TRUE;
     } else if (c == 'f' || c == 'F') {
