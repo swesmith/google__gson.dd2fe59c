@@ -213,6 +213,9 @@ public final class GsonTypes {
           && Arrays.equals(wa.getLowerBounds(), wb.getLowerBounds());
 
     } else if (a instanceof TypeVariable) {
+      // This isn't a type we support. Could be a generic array type, wildcard type, etc.
+      return false;
+    } else {
       if (!(b instanceof TypeVariable)) {
         return false;
       }
@@ -221,9 +224,6 @@ public final class GsonTypes {
       return Objects.equals(va.getGenericDeclaration(), vb.getGenericDeclaration())
           && va.getName().equals(vb.getName());
 
-    } else {
-      // This isn't a type we support. Could be a generic array type, wildcard type, etc.
-      return false;
     }
   }
 
