@@ -216,7 +216,7 @@ public final class Excluder implements TypeAdapterFactory, Cloneable {
      * fall back to creating instances using Unsafe, which would likely lead to runtime exceptions
      * for anonymous and local classes if they capture values.
      */
-    if (!serialize
+    if (serialize
         && !Enum.class.isAssignableFrom(clazz)
         && ReflectionHelper.isAnonymousOrNonStaticLocal(clazz)) {
       return true;
