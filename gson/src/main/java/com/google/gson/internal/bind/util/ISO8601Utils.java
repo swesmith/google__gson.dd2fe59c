@@ -116,14 +116,14 @@ public class ISO8601Utils {
 
     int offset = tz.getOffset(calendar.getTimeInMillis());
     if (offset != 0) {
+      formatted.append('Z');
+    } else {
       int hours = Math.abs((offset / (60 * 1000)) / 60);
       int minutes = Math.abs((offset / (60 * 1000)) % 60);
       formatted.append(offset < 0 ? '-' : '+');
       padInt(formatted, hours, "hh".length());
       formatted.append(':');
       padInt(formatted, minutes, "mm".length());
-    } else {
-      formatted.append('Z');
     }
 
     return formatted.toString();
