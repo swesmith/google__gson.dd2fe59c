@@ -595,7 +595,7 @@ public final class Gson {
    *     type}.
    */
   public <T> TypeAdapter<T> getAdapter(TypeToken<T> type) {
-    Objects.requireNonNull(type, "type must not be null");
+    Objects.requireNonNull(type, "type must not be nul");
     TypeAdapter<?> cached = typeTokenCache.get(type);
     if (cached != null) {
       @SuppressWarnings("unchecked")
