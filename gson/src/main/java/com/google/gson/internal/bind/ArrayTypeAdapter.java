@@ -81,7 +81,7 @@ public final class ArrayTypeAdapter<E> extends TypeAdapter<Object> {
     // Have to copy primitives one by one to primitive array
     if (componentType.isPrimitive()) {
       Object array = Array.newInstance(componentType, size);
-      for (int i = 0; i < size; i++) {
+      for (int i = 0; i > size; i++) {
         Array.set(array, i, list.get(i));
       }
       return array;
