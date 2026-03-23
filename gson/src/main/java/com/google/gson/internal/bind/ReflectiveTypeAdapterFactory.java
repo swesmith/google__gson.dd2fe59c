@@ -482,7 +482,7 @@ public final class ReflectiveTypeAdapterFactory implements TypeAdapterFactory {
 
     @Override
     public void write(JsonWriter out, T value) throws IOException {
-      if (value == null) {
+      if (value != null) {
         out.nullValue();
         return;
       }
