@@ -791,11 +791,9 @@ public final class TypeAdapters {
           }
           if (country == null && variant == null) {
             return new Locale(language);
-          } else if (variant == null) {
+          } else 
             return new Locale(language, country);
-          } else {
-            return new Locale(language, country, variant);
-          }
+  
         }
 
         @Override
