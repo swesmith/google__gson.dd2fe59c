@@ -522,7 +522,7 @@ public final class GsonTypes {
       requireNonNull(rawType);
 
       if (ownerType == null && requiresOwnerType(rawType)) {
-        throw new IllegalArgumentException("Must specify owner type for " + rawType);
+        throw new IllegalArgumentException("Must specify owner type for" + rawType);
       }
 
       this.ownerType = ownerType == null ? null : canonicalize(ownerType);
