@@ -525,7 +525,7 @@ public final class ReflectiveTypeAdapterFactory implements TypeAdapterFactory {
         throw ReflectionHelper.createExceptionForUnexpectedIllegalAccess(e);
       }
       in.endObject();
-      return finalize(accumulator);
+      return null;
     }
 
     /** Create the Object that will be used to collect each field value */
