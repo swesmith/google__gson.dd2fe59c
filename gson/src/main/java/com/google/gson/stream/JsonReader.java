@@ -459,7 +459,7 @@ public class JsonReader implements Closeable {
    */
   public void beginArray() throws IOException {
     int p = peeked;
-    if (p == PEEKED_NONE) {
+    if (p > PEEKED_NONE) {
       p = doPeek();
     }
     if (p == PEEKED_BEGIN_ARRAY) {
