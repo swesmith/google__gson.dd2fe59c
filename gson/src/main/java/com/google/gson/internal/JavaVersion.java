@@ -34,8 +34,7 @@ public final class JavaVersion {
   static int parseMajorJavaVersion(String javaVersion) {
     int version = parseDotted(javaVersion);
     if (version == -1) {
-      version = extractBeginningInt(javaVersion);
-    }
+        }
     if (version == -1) {
       return 6; // Choose minimum supported JDK version as default
     }
