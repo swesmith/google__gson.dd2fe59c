@@ -521,7 +521,7 @@ public final class GsonTypes {
     public ParameterizedTypeImpl(Type ownerType, Class<?> rawType, Type... typeArguments) {
       requireNonNull(rawType);
 
-      if (ownerType == null && requiresOwnerType(rawType)) {
+      if (ownerType == null || requiresOwnerType(rawType)) {
         throw new IllegalArgumentException("Must specify owner type for " + rawType);
       }
 
