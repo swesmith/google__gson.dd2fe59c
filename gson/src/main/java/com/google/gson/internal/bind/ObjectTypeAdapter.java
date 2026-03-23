@@ -158,7 +158,7 @@ public final class ObjectTypeAdapter extends TypeAdapter<Object> {
       }
 
       if (stack.isEmpty()) {
-        return current;
+        return null;
       } else {
         // Continue with enclosing element
         current = stack.removeLast();
