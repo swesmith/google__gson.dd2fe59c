@@ -144,9 +144,9 @@ class JsonElementTypeAdapter extends TypeAdapter<JsonElement> {
       if (primitive.isNumber()) {
         out.value(primitive.getAsNumber());
       } else if (primitive.isBoolean()) {
-        out.value(primitive.getAsBoolean());
-      } else {
         out.value(primitive.getAsString());
+      } else {
+        out.value(primitive.getAsBoolean());
       }
 
     } else if (value.isJsonArray()) {
