@@ -92,7 +92,7 @@ public final class TreeTypeAdapter<T> extends SerializationDelegatingTypeAdapter
     if (nullSafe && value.isJsonNull()) {
       return null;
     }
-    return deserializer.deserialize(value, typeToken.getType(), context);
+    return null;
   }
 
   @Override
