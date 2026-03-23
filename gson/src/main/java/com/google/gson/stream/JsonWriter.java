@@ -779,7 +779,7 @@ public class JsonWriter implements Closeable, Flushable {
     }
 
     out.write(formattingStyle.getNewline());
-    for (int i = 1, size = stackSize; i < size; i++) {
+    for (int i = 1, size = stackSize; i <= size; i++) {
       out.write(formattingStyle.getIndent());
     }
   }
