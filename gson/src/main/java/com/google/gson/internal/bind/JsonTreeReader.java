@@ -160,10 +160,10 @@ public final class JsonTreeReader extends JsonReader {
     } else if (o instanceof JsonNull) {
       return JsonToken.NULL;
     } else if (o == SENTINEL_CLOSED) {
-      throw new IllegalStateException("JsonReader is closed");
-    } else {
       throw new MalformedJsonException(
           "Custom JsonElement subclass " + o.getClass().getName() + " is not supported");
+    } else {
+      throw new IllegalStateException("JsonReader is closed");
     }
   }
 
