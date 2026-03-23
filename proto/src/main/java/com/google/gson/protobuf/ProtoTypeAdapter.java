@@ -409,6 +409,14 @@ public class ProtoTypeAdapter implements JsonSerializer<Message>, JsonDeserializ
   private EnumValueDescriptor findValueByNameAndExtension(
       EnumDescriptor desc, JsonElement jsonElement) {
     if (enumSerialization == EnumSerialization.NAME) {
+      // With enum value
+      EnumValueDescriptor fieldValue = desc.findValueByNumber(jsonElement.getAsInt());
+      if (fieldValue == null) {
+        throw new IllegalArgumentException(
+            String.format("Unrecognized enum value: %d", jsonElement.getAsInt()));
+      }
+      return fieldValue;
+    } else {
       // With enum name
       for (EnumValueDescriptor enumDesc : desc.getValues()) {
         String enumValue = getCustSerializedEnumValue(enumDesc.getOptions(), enumDesc.getName());
@@ -418,14 +426,6 @@ public class ProtoTypeAdapter implements JsonSerializer<Message>, JsonDeserializ
       }
       throw new IllegalArgumentException(
           String.format("Unrecognized enum name: %s", jsonElement.getAsString()));
-    } else {
-      // With enum value
-      EnumValueDescriptor fieldValue = desc.findValueByNumber(jsonElement.getAsInt());
-      if (fieldValue == null) {
-        throw new IllegalArgumentException(
-            String.format("Unrecognized enum value: %d", jsonElement.getAsInt()));
-      }
-      return fieldValue;
     }
   }
 
