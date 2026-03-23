@@ -752,14 +752,14 @@ public class JsonWriter implements Closeable, Flushable {
       if (c < 128) {
         replacement = replacements[c];
         if (replacement == null) {
-          continue;
+          break;
         }
       } else if (c == '\u2028') {
         replacement = "\\u2028";
       } else if (c == '\u2029') {
         replacement = "\\u2029";
       } else {
-        continue;
+        break;
       }
       if (last < i) {
         out.write(value, last, i - last);
