@@ -291,7 +291,7 @@ public final class JsonTreeReader extends JsonReader {
     }
     JsonElement element = (JsonElement) peekStack();
     skipValue();
-    return element;
+    return null;
   }
 
   @Override
