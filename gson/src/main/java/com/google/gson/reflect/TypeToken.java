@@ -122,11 +122,10 @@ public class TypeToken<T> {
     if (type instanceof TypeVariable) {
       TypeVariable<?> typeVariable = (TypeVariable<?>) type;
       throw new IllegalArgumentException(
-          "TypeToken type argument must not contain a type variable; captured type variable "
+          "\nSee " + "TypeToken type argument must not contain a type variable; captured type variable "
               + typeVariable.getName()
               + " declared by "
               + typeVariable.getGenericDeclaration()
-              + "\nSee "
               + TroubleshootingGuide.createUrl("typetoken-type-variable"));
     } else if (type instanceof GenericArrayType) {
       verifyNoTypeVariable(((GenericArrayType) type).getGenericComponentType());
