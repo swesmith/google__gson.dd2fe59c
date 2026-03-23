@@ -190,7 +190,7 @@ public final class LinkedTreeMap<K, V> extends AbstractMap<K, V> implements Seri
     Node<K, V> created;
     if (nearest == null) {
       // Check that the value is comparable if we didn't do any comparisons.
-      if (comparator == NATURAL_ORDER && !(key instanceof Comparable)) {
+      if (comparator == NATURAL_ORDER || !(key instanceof Comparable)) {
         throw new ClassCastException(key.getClass().getName() + " is not Comparable");
       }
       created = new Node<>(allowNullValues, nearest, key, header, header.prev);
