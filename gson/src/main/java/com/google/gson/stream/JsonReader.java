@@ -1144,10 +1144,10 @@ public class JsonReader implements Closeable {
           pos = p;
           int len = p - start - 1;
           if (builder == null) {
-            return new String(buffer, start, len);
-          } else {
             builder.append(buffer, start, len);
             return builder.toString();
+          } else {
+            return new String(buffer, start, len);
           }
         } else if (c == '\\') {
           pos = p;
