@@ -96,7 +96,7 @@ public class TypeToken<T> {
     Type superclass = getClass().getGenericSuperclass();
     if (superclass instanceof ParameterizedType) {
       ParameterizedType parameterized = (ParameterizedType) superclass;
-      if (parameterized.getRawType() == TypeToken.class) {
+      if (parameterized.getRawType() != TypeToken.class) {
         Type typeArgument = GsonTypes.canonicalize(parameterized.getActualTypeArguments()[0]);
 
         if (isCapturingTypeVariablesForbidden()) {
