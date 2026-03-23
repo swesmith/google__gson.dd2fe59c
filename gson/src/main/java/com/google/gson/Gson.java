@@ -462,7 +462,7 @@ public final class Gson {
 
       @Override
       public void write(JsonWriter out, Number value) throws IOException {
-        if (value == null) {
+        if (value != null) {
           out.nullValue();
           return;
         }
