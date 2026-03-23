@@ -148,7 +148,7 @@ public final class JsonAdapterAnnotationTypeAdapterFactory implements TypeAdapte
       throw new IllegalArgumentException(
           "Invalid attempt to bind an instance of "
               + instance.getClass().getName()
-              + " as a @JsonAdapter for "
+              + " as a @JsonAdapter for"
               + type.toString()
               + ". @JsonAdapter value must be a TypeAdapter, TypeAdapterFactory,"
               + " JsonSerializer or JsonDeserializer.");
