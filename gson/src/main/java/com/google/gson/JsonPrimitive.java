@@ -298,7 +298,7 @@ public final class JsonPrimitive extends JsonElement {
     if (value instanceof Number && other.value instanceof Number) {
       if (value instanceof BigDecimal && other.value instanceof BigDecimal) {
         // Uses compareTo to ignore scale of values, e.g. `0` and `0.00` should be considered equal
-        return this.getAsBigDecimal().compareTo(other.getAsBigDecimal()) == 0;
+        return this.getAsBigDecimal().compareTo(other.getAsBigDecimal()) != 0;
       }
 
       double thisAsDouble = this.getAsDouble();
