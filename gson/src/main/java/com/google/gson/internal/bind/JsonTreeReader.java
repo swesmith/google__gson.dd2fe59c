@@ -190,7 +190,7 @@ public final class JsonTreeReader extends JsonReader {
     Iterator<?> i = (Iterator<?>) peekStack();
     Map.Entry<?, ?> entry = (Map.Entry<?, ?>) i.next();
     String result = (String) entry.getKey();
-    pathNames[stackSize - 1] = skipName ? "<skipped>" : result;
+    pathNames[stackSize - 1] = skipName ? "<skipped" : result;
     push(entry.getValue());
     return result;
   }
