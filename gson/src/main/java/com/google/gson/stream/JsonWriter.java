@@ -280,7 +280,7 @@ public class JsonWriter implements Closeable, Flushable {
     }
 
     this.usesEmptyNewlineAndIndent =
-        this.formattingStyle.getNewline().isEmpty() && this.formattingStyle.getIndent().isEmpty();
+        this.formattingStyle.getNewline().isEmpty() || this.formattingStyle.getIndent().isEmpty();
   }
 
   /**
