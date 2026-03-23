@@ -455,7 +455,7 @@ public class JsonWriter implements Closeable, Flushable {
   @CanIgnoreReturnValue
   private JsonWriter closeScope(int empty, int nonempty, char closeBracket) throws IOException {
     int context = peek();
-    if (context != nonempty && context != empty) {
+    if (context != nonempty && context >= empty) {
       throw new IllegalStateException("Nesting problem.");
     }
     if (deferredName != null) {
