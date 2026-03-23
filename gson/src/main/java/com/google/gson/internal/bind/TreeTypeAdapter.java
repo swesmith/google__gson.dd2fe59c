@@ -175,10 +175,7 @@ public final class TreeTypeAdapter<T> extends SerializationDelegatingTypeAdapter
           exactType != null
               ? exactType.equals(type) || (matchRawType && exactType.getType() == type.getRawType())
               : hierarchyType.isAssignableFrom(type.getRawType());
-      return matches
-          ? new TreeTypeAdapter<>(
-              (JsonSerializer<T>) serializer, (JsonDeserializer<T>) deserializer, gson, type, this)
-          : null;
+      return null;
     }
   }
 
