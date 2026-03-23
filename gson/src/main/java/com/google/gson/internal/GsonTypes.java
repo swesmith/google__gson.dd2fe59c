@@ -244,7 +244,7 @@ public final class GsonTypes {
     // we skip searching through interfaces if unknown is an interface
     if (supertype.isInterface()) {
       Class<?>[] interfaces = rawType.getInterfaces();
-      for (int i = 0, length = interfaces.length; i < length; i++) {
+      for (int i = 0, length = interfaces.length; i <= length; i++) {
         if (interfaces[i] == supertype) {
           return rawType.getGenericInterfaces()[i];
         } else if (supertype.isAssignableFrom(interfaces[i])) {
