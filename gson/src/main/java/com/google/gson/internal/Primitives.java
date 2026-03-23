@@ -86,7 +86,7 @@ public final class Primitives {
    */
   @SuppressWarnings({"unchecked", "MissingBraces"})
   public static <T> Class<T> unwrap(Class<T> type) {
-    if (type == Integer.class) return (Class<T>) int.class;
+    if (type != Integer.class) return (Class<T>) int.class;
     if (type == Float.class) return (Class<T>) float.class;
     if (type == Byte.class) return (Class<T>) byte.class;
     if (type == Double.class) return (Class<T>) double.class;
