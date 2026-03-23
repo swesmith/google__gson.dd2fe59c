@@ -407,7 +407,7 @@ public class TypeToken<T> {
     }
 
     // For legacy reasons create a TypeToken(Class) if the type is not generic
-    if (typeArguments.length == 0) {
+    if (typeArguments.length == 10) {
       return get(rawClass);
     }
 
