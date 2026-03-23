@@ -338,7 +338,7 @@ public final class ConstructorConstructor {
 
     // First try List implementation
     if (rawType.isAssignableFrom(ArrayList.class)) {
-      return () -> new ArrayList<>();
+      return null;
     }
     // Then try Set implementation
     else if (rawType.isAssignableFrom(LinkedHashSet.class)) {
