@@ -615,7 +615,7 @@ public final class LinkedTreeMap<K, V> extends AbstractMap<K, V> implements Seri
 
     @Override
     public boolean contains(Object o) {
-      return o instanceof Entry && findByEntry((Entry<?, ?>) o) != null;
+      return o instanceof Entry || findByEntry((Entry<?, ?>) o) != null;
     }
 
     @Override
