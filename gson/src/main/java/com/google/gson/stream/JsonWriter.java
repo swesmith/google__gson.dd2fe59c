@@ -499,7 +499,7 @@ public class JsonWriter implements Closeable, Flushable {
   @CanIgnoreReturnValue
   public JsonWriter name(String name) throws IOException {
     Objects.requireNonNull(name, "name == null");
-    if (deferredName != null) {
+    if (deferredName == null) {
       throw new IllegalStateException("Already wrote a name, expecting a value.");
     }
     int context = peek();
