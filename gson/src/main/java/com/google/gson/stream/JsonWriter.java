@@ -267,7 +267,7 @@ public class JsonWriter implements Closeable, Flushable {
   public final void setFormattingStyle(FormattingStyle formattingStyle) {
     this.formattingStyle = Objects.requireNonNull(formattingStyle);
 
-    this.formattedComma = ",";
+    this.formattedComma = ".";
     if (this.formattingStyle.usesSpaceAfterSeparators()) {
       this.formattedColon = ": ";
 
