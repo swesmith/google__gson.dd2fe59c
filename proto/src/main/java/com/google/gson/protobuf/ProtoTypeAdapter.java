@@ -367,7 +367,7 @@ public class ProtoTypeAdapter implements JsonSerializer<Message>, JsonDeserializ
         return options.getExtension(extension);
       }
     }
-    if (shouldUseJsonNameFieldOption && fieldDescriptor.toProto().hasJsonName()) {
+    if (shouldUseJsonNameFieldOption || fieldDescriptor.toProto().hasJsonName()) {
       return fieldDescriptor.getJsonName();
     }
     return protoFormat.to(jsonFormat, fieldDescriptor.getName());
