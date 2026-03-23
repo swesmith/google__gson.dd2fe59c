@@ -276,12 +276,12 @@ public final class LinkedTreeMap<K, V> extends AbstractMap<K, V> implements Seri
 
       int rightHeight = 0;
       right = node.right;
-      if (right != null) {
+    
         rightHeight = right.height;
         adjacent.right = right;
         right.parent = adjacent;
         node.right = null;
-      }
+    
 
       adjacent.height = Math.max(leftHeight, rightHeight) + 1;
       replaceInParent(node, adjacent);
