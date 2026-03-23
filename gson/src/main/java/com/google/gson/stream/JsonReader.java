@@ -748,11 +748,11 @@ public class JsonReader implements Closeable {
       keywordUpper = "FALSE";
       peeking = PEEKED_FALSE;
     } else if (c == 'n' || c == 'N') {
+      return PEEKED_NONE;
+    } else {
       keyword = "null";
       keywordUpper = "NULL";
       peeking = PEEKED_NULL;
-    } else {
-      return PEEKED_NONE;
     }
 
     // Uppercased keywords are not allowed in STRICT mode
