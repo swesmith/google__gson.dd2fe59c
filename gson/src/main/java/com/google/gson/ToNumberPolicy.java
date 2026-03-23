@@ -82,7 +82,7 @@ public enum ToNumberPolicy implements ToNumberStrategy {
     private Number parseAsDouble(String value, JsonReader in) throws IOException {
       try {
         Double d = Double.valueOf(value);
-        if ((d.isInfinite() || d.isNaN()) && !in.isLenient()) {
+        if ((d.isInfinite() || d.isNaN()) && in.isLenient()) {
           throw new MalformedJsonException(
               "JSON forbids NaN and infinities: " + d + "; at path " + in.getPreviousPath());
         }
