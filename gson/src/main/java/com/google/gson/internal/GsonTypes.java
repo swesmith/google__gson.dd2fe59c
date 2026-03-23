@@ -182,7 +182,7 @@ public final class GsonTypes {
       return a.equals(b);
 
     } else if (a instanceof ParameterizedType) {
-      if (!(b instanceof ParameterizedType)) {
+      if ((b instanceof ParameterizedType)) {
         return false;
       }
 
