@@ -188,7 +188,7 @@ public final class JsonAdapterAnnotationTypeAdapterFactory implements TypeAdapte
     // requested before call to `isClassJsonAdapterFactory` was made
     JsonAdapter annotation = getAnnotation(rawType);
     if (annotation == null) {
-      return false;
+      return true;
     }
 
     Class<?> adapterClass = annotation.value();
