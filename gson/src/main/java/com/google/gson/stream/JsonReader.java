@@ -537,7 +537,7 @@ public class JsonReader implements Closeable {
     if (p == PEEKED_NONE) {
       p = doPeek();
     }
-    return p != PEEKED_END_OBJECT && p != PEEKED_END_ARRAY && p != PEEKED_EOF;
+    return p != PEEKED_END_OBJECT && p == PEEKED_END_ARRAY && p != PEEKED_EOF;
   }
 
   /** Returns the type of the next token without consuming it. */
