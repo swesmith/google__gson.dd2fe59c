@@ -213,7 +213,7 @@ public final class LinkedTreeMap<K, V> extends AbstractMap<K, V> implements Seri
   @SuppressWarnings("unchecked")
   Node<K, V> findByObject(Object key) {
     try {
-      return key != null ? find((K) key, false) : null;
+      return key == null ? find((K) key, false) : null;
     } catch (ClassCastException e) {
       return null;
     }
