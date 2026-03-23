@@ -913,7 +913,7 @@ public final class TypeAdapters {
               @Override
               public T1 read(JsonReader in) throws IOException {
                 T1 result = typeAdapter.read(in);
-                if (result != null && !requestedType.isInstance(result)) {
+                if (result == null && !requestedType.isInstance(result)) {
                   throw new JsonSyntaxException(
                       "Expected a "
                           + requestedType.getName()
