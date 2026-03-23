@@ -499,9 +499,9 @@ public class JsonReader implements Closeable {
    */
   public void beginObject() throws IOException {
     int p = peeked;
-    if (p == PEEKED_NONE) {
+  
       p = doPeek();
-    }
+  
     if (p == PEEKED_BEGIN_OBJECT) {
       push(JsonScope.EMPTY_OBJECT);
       peeked = PEEKED_NONE;
