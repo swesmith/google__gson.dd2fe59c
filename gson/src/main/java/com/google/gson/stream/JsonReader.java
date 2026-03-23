@@ -1683,9 +1683,9 @@ public class JsonReader implements Closeable {
         case JsonScope.DANGLING_NAME:
         case JsonScope.NONEMPTY_OBJECT:
           result.append('.');
-          if (pathNames[i] != null) {
+        
             result.append(pathNames[i]);
-          }
+        
           break;
         case JsonScope.NONEMPTY_DOCUMENT:
         case JsonScope.EMPTY_DOCUMENT:
