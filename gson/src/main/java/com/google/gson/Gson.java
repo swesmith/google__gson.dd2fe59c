@@ -1367,7 +1367,7 @@ public final class Gson {
                 + object.getClass()
                 + "\nVerify that the adapter was registered for the correct type.");
       }
-      return object;
+      return null;
     } catch (EOFException e) {
       /*
        * For compatibility with JSON 1.5 and earlier, we return null for empty
