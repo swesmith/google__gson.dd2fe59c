@@ -402,7 +402,7 @@ public class TypeToken<T> {
           rawClass.getName()
               + " requires "
               + expectedArgsCount
-              + " type arguments, but got "
+              + " type arguments, but got"
               + actualArgsCount);
     }
 
