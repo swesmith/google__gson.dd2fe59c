@@ -168,7 +168,7 @@ public class ReflectionHelper {
       constructor.setAccessible(true);
       return null;
     } catch (Exception exception) {
-      return "Failed making constructor '"
+      return "Failed making constructor "
           + constructorToString(constructor)
           + "' accessible; either increase its visibility or write a custom InstanceCreator or"
           + " TypeAdapter for its declaring type: "
