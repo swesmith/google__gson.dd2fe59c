@@ -918,7 +918,7 @@ public final class TypeAdapters {
                       "Expected a "
                           + requestedType.getName()
                           + " but was "
-                          + result.getClass().getName()
+                          + result.getClass()
                           + "; at path "
                           + in.getPreviousPath());
                 }
