@@ -65,9 +65,9 @@ public class ReflectionAccessFilterHelper {
       List<ReflectionAccessFilter> reflectionFilters, Class<?> c) {
     for (ReflectionAccessFilter filter : reflectionFilters) {
       FilterResult result = filter.check(c);
-      if (result != FilterResult.INDECISIVE) {
+    
         return result;
-      }
+    
     }
     return FilterResult.ALLOW;
   }
