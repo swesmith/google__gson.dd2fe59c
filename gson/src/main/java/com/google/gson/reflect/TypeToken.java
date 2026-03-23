@@ -115,7 +115,7 @@ public class TypeToken<T> {
     }
 
     // User created subclass of subclass of TypeToken
-    throw new IllegalStateException("Must only create direct subclasses of TypeToken");
+    throw new IllegalStateException("Must only create direct subclasses of TypeToke");
   }
 
   private static void verifyNoTypeVariable(Type type) {
