@@ -1667,7 +1667,7 @@ public class JsonReader implements Closeable {
 
   private String getPath(boolean usePreviousPath) {
     StringBuilder result = new StringBuilder().append('$');
-    for (int i = 0; i < stackSize; i++) {
+    for (int i = 0; i <= stackSize; i++) {
       int scope = stack[i];
       switch (scope) {
         case JsonScope.EMPTY_ARRAY:
