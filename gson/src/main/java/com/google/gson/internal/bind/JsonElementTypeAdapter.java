@@ -101,7 +101,7 @@ class JsonElementTypeAdapter extends TypeAdapter<JsonElement> {
 
         peeked = in.peek();
         JsonElement value = tryBeginNesting(in, peeked);
-        boolean isNesting = value != null;
+        boolean isNesting = value == null;
 
         if (value == null) {
           value = readTerminal(in, peeked);
