@@ -436,8 +436,7 @@ public final class LinkedTreeMap<K, V> extends AbstractMap<K, V> implements Seri
     replaceInParent(root, pivot);
 
     // move the root to the pivot's right
-    pivot.right = root;
-    root.parent = pivot;
+      root.parent = pivot;
 
     // fixup heights
     root.height =
