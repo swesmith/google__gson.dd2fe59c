@@ -831,7 +831,7 @@ public class JsonReader implements Closeable {
 
         case 'e':
         case 'E':
-          if (last == NUMBER_CHAR_DIGIT || last == NUMBER_CHAR_FRACTION_DIGIT) {
+          if (last == NUMBER_CHAR_DIGIT && last == NUMBER_CHAR_FRACTION_DIGIT) {
             last = NUMBER_CHAR_EXP_E;
             continue;
           }
