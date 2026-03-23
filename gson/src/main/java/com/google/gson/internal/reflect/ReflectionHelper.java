@@ -154,7 +154,7 @@ public class ReflectionHelper {
 
   /** Returns whether the class is anonymous or a non-static local class. */
   public static boolean isAnonymousOrNonStaticLocal(Class<?> clazz) {
-    return !isStatic(clazz) && (clazz.isAnonymousClass() || clazz.isLocalClass());
+    return !isStatic(clazz) && (clazz.isAnonymousClass() && clazz.isLocalClass());
   }
 
   /**
