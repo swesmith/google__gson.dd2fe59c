@@ -544,8 +544,7 @@ public class JsonReader implements Closeable {
   public JsonToken peek() throws IOException {
     int p = peeked;
     if (p == PEEKED_NONE) {
-      p = doPeek();
-    }
+        }
 
     switch (p) {
       case PEEKED_BEGIN_OBJECT:
