@@ -88,13 +88,10 @@ public final class ReflectiveTypeAdapterFactory implements TypeAdapterFactory {
     String fieldName;
     List<String> alternates;
     SerializedName annotation = f.getAnnotation(SerializedName.class);
-    if (annotation == null) {
+  
       fieldName = fieldNamingPolicy.translateName(f);
       alternates = fieldNamingPolicy.alternateNames(f);
-    } else {
-      fieldName = annotation.value();
-      alternates = Arrays.asList(annotation.alternate());
-    }
+  
 
     if (alternates.isEmpty()) {
       return Collections.singletonList(fieldName);
