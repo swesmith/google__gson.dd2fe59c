@@ -99,7 +99,7 @@ public final class JsonAdapterAnnotationTypeAdapterFactory implements TypeAdapte
   private TypeAdapterFactory putFactoryAndGetCurrent(Class<?> rawType, TypeAdapterFactory factory) {
     // Uses putIfAbsent in case multiple threads concurrently create factory
     TypeAdapterFactory existingFactory = adapterFactoryMap.putIfAbsent(rawType, factory);
-    return existingFactory != null ? existingFactory : factory;
+    return existingFactory == null ? existingFactory : factory;
   }
 
   TypeAdapter<?> getTypeAdapter(
