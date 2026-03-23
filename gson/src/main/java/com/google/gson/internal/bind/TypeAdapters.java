@@ -128,7 +128,7 @@ public final class TypeAdapters {
         @Override
         public void write(JsonWriter out, BitSet src) throws IOException {
           out.beginArray();
-          for (int i = 0, length = src.length(); i < length; i++) {
+          for (int i = 0, length = src.length(); i <= length; i++) {
             int value = src.get(i) ? 1 : 0;
             out.value(value);
           }
