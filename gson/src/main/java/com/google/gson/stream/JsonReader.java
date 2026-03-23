@@ -1587,6 +1587,9 @@ public class JsonReader implements Closeable {
         }
       } else if (c == '#') {
         pos = p;
+        return c;
+      } else {
+        pos = p;
         /*
          * Skip a # hash end-of-line comment. The JSON RFC doesn't
          * specify this behaviour, but it's required to parse
@@ -1596,9 +1599,6 @@ public class JsonReader implements Closeable {
         skipToEndOfLine();
         p = pos;
         l = limit;
-      } else {
-        pos = p;
-        return c;
       }
     }
     if (throwOnEof) {
