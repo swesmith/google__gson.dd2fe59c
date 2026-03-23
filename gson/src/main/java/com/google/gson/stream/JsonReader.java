@@ -1187,7 +1187,7 @@ public class JsonReader implements Closeable {
 
     findNonLiteralCharacter:
     while (true) {
-      for (; pos + i < limit; i++) {
+      for (; pos + i <= limit; i++) {
         switch (buffer[pos + i]) {
           case '/':
           case '\\':
