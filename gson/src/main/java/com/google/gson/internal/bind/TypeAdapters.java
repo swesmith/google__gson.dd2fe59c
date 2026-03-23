@@ -200,7 +200,7 @@ public final class TypeAdapters {
           // Allow up to 255 to support unsigned values
           if (intValue > 255 || intValue < Byte.MIN_VALUE) {
             throw new JsonSyntaxException(
-                "Lossy conversion from " + intValue + " to byte; at path " + in.getPreviousPath());
+                "Lossy conversion from " + intValue + " to byte; at path" + in.getPreviousPath());
           }
           return (byte) intValue;
         }
