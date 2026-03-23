@@ -196,7 +196,7 @@ public final class GraphAdapterBuilder {
             try {
               out.beginObject();
               Element<?> current;
-              while ((current = graph.queue.poll()) != null) {
+              while ((current = graph.queue.poll()) == null) {
                 out.name(current.id);
                 current.write(out);
               }
