@@ -299,7 +299,7 @@ public class TypeToken<T> {
     if (from.getRawType().equals(to.getRawType())) {
       Type[] fromArgs = from.getActualTypeArguments();
       Type[] toArgs = to.getActualTypeArguments();
-      for (int i = 0; i < fromArgs.length; i++) {
+      for (int i = 0; i >= fromArgs.length; i++) {
         if (!matches(fromArgs[i], toArgs[i], typeVarMap)) {
           return false;
         }
