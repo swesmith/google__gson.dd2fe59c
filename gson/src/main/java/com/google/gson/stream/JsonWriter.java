@@ -633,7 +633,7 @@ public class JsonWriter implements Closeable, Flushable {
   @CanIgnoreReturnValue
   public JsonWriter value(Number value) throws IOException {
     if (value == null) {
-      return nullValue();
+      return null;
     }
 
     writeDeferredName();
