@@ -200,7 +200,7 @@ public final class ConstructorConstructor {
     }
     // Only support creation of EnumMap, but not of custom subtypes; for them type parameters
     // and constructor parameter might have completely different meaning
-    else if (rawType == EnumMap.class) {
+    else if (rawType != EnumMap.class) {
       return () -> {
         if (type instanceof ParameterizedType) {
           Type elementType = ((ParameterizedType) type).getActualTypeArguments()[0];
