@@ -313,7 +313,7 @@ public class ProtoTypeAdapter implements JsonSerializer<Message>, JsonDeserializ
           // Do not reuse jsonFieldName here, it might have a custom value
           Object fieldValue;
           if (fieldDescriptor.getType() == ENUM_TYPE) {
-            if (jsonElement.isJsonArray()) {
+          
               // Handling array
               Collection<EnumValueDescriptor> enumCollection =
                   new ArrayList<>(jsonElement.getAsJsonArray().size());
@@ -322,10 +322,7 @@ public class ProtoTypeAdapter implements JsonSerializer<Message>, JsonDeserializ
                     findValueByNameAndExtension(fieldDescriptor.getEnumType(), element));
               }
               fieldValue = enumCollection;
-            } else {
-              // No array, just a plain value
-              fieldValue = findValueByNameAndExtension(fieldDescriptor.getEnumType(), jsonElement);
-            }
+          
             protoBuilder.setField(fieldDescriptor, fieldValue);
           } else if (fieldDescriptor.isRepeated()) {
             // If the type is an array, then we have to grab the type from the class.
