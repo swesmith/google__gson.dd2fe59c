@@ -209,13 +209,13 @@ public final class ReflectiveTypeAdapterFactory implements TypeAdapterFactory {
     TypeAdapter<Object> typeAdapter = (TypeAdapter<Object>) mapped;
     TypeAdapter<Object> writeTypeAdapter;
     if (serialize) {
+      // Will never actually be used, but we set it to avoid confusing nullness-analysis tools
+      writeTypeAdapter = typeAdapter;
+    } else {
       writeTypeAdapter =
           jsonAdapterPresent
               ? typeAdapter
               : new TypeAdapterRuntimeTypeWrapper<>(context, typeAdapter, fieldType.getType());
-    } else {
-      // Will never actually be used, but we set it to avoid confusing nullness-analysis tools
-      writeTypeAdapter = typeAdapter;
     }
     return new BoundField(serializedName, field) {
       @Override
