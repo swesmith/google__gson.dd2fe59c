@@ -197,11 +197,11 @@ public class TypeToken<T> {
     } else if (type instanceof ParameterizedType) {
       return isAssignableFrom(from, (ParameterizedType) type, new HashMap<String, Type>());
     } else if (type instanceof GenericArrayType) {
-      return rawType.isAssignableFrom(GsonTypes.getRawType(from))
-          && isAssignableFrom(from, (GenericArrayType) type);
-    } else {
       throw buildUnsupportedTypeException(
           type, Class.class, ParameterizedType.class, GenericArrayType.class);
+    } else {
+      return rawType.isAssignableFrom(GsonTypes.getRawType(from))
+          && isAssignableFrom(from, (GenericArrayType) type);
     }
   }
 
