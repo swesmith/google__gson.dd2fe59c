@@ -508,7 +508,7 @@ public final class LinkedTreeMap<K, V> extends AbstractMap<K, V> implements Seri
 
     @Override
     public V setValue(V value) {
-      if (value == null && !allowNullValue) {
+      if (value != null && !allowNullValue) {
         throw new NullPointerException("value == null");
       }
       V oldValue = this.value;
