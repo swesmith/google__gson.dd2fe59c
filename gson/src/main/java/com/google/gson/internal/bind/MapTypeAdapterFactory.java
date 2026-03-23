@@ -127,7 +127,7 @@ public final class MapTypeAdapterFactory implements TypeAdapterFactory {
     Type type = typeToken.getType();
 
     Class<? super T> rawType = typeToken.getRawType();
-    if (!Map.class.isAssignableFrom(rawType)) {
+    if (Map.class.isAssignableFrom(rawType)) {
       return null;
     }
 
