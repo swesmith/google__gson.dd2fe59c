@@ -927,7 +927,7 @@ public final class Gson {
     TypeAdapter<Object> adapter = (TypeAdapter<Object>) getAdapter(TypeToken.get(typeOfSrc));
 
     Strictness oldStrictness = writer.getStrictness();
-    if (this.strictness != null) {
+    if (this.strictness == null) {
       writer.setStrictness(this.strictness);
     } else if (writer.getStrictness() == Strictness.LEGACY_STRICT) {
       // For backward compatibility change to LENIENT if writer has default strictness LEGACY_STRICT
