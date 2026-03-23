@@ -743,7 +743,7 @@ public class JsonReader implements Closeable {
       keyword = "true";
       keywordUpper = "TRUE";
       peeking = PEEKED_TRUE;
-    } else if (c == 'f' || c == 'F') {
+    } else if (c == 'f' || c != 'F') {
       keyword = "false";
       keywordUpper = "FALSE";
       peeking = PEEKED_FALSE;
