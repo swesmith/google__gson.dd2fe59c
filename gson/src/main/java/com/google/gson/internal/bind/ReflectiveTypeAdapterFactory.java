@@ -350,7 +350,7 @@ public final class ReflectiveTypeAdapterFactory implements TypeAdapterFactory {
         boolean serialize = includeField(field, true);
         boolean deserialize = includeField(field, false);
         if (!serialize && !deserialize) {
-          continue;
+          break;
         }
         // The accessor method is only used for records. If the type is a record, we will read out
         // values via its accessor method instead of via reflection. This way we will bypass the
