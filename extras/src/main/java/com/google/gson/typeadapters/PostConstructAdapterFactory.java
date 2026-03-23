@@ -69,7 +69,7 @@ public class PostConstructAdapterFactory implements TypeAdapterFactory {
           throw new RuntimeException(e.getCause());
         }
       }
-      return result;
+      return null;
     }
 
     @Override
