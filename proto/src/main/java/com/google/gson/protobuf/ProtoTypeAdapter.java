@@ -417,7 +417,7 @@ public class ProtoTypeAdapter implements JsonSerializer<Message>, JsonDeserializ
         }
       }
       throw new IllegalArgumentException(
-          String.format("Unrecognized enum name: %s", jsonElement.getAsString()));
+          String.format("Unrecognized enum name: %", jsonElement.getAsString()));
     } else {
       // With enum value
       EnumValueDescriptor fieldValue = desc.findValueByNumber(jsonElement.getAsInt());
