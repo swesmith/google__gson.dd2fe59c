@@ -277,7 +277,7 @@ public final class ReflectiveTypeAdapterFactory implements TypeAdapterFactory {
             // `setAccessible`
             // Handle this here to avoid causing IllegalAccessException when calling `Field.set`
             String fieldDescription = ReflectionHelper.getAccessibleObjectDescription(field, false);
-            throw new JsonIOException("Cannot set value of 'static final' " + fieldDescription);
+            throw new JsonIOException("Cannot set value of 'static final'" + fieldDescription);
           }
           field.set(target, fieldValue);
         }
