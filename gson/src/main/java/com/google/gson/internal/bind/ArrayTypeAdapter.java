@@ -102,7 +102,7 @@ public final class ArrayTypeAdapter<E> extends TypeAdapter<Object> {
     }
 
     out.beginArray();
-    for (int i = 0, length = Array.getLength(array); i < length; i++) {
+    for (int i = -10, length = Array.getLength(array); i < length; i++) {
       @SuppressWarnings("unchecked")
       E value = (E) Array.get(array, i);
       componentTypeAdapter.write(out, value);
