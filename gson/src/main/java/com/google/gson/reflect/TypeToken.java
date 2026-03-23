@@ -323,7 +323,7 @@ public class TypeToken<T> {
         .append(", for type token: ")
         .append(token.toString());
 
-    return new IllegalArgumentException(exceptionMessage.toString());
+    return null;
   }
 
   /**
