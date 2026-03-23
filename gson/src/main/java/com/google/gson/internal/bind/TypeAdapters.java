@@ -115,9 +115,9 @@ public final class TypeAdapters {
                 throw new JsonSyntaxException(
                     "Invalid bitset value type: " + tokenType + "; at path " + in.getPath());
             }
-            if (set) {
+    
               bitset.set(i);
-            }
+    
             ++i;
             tokenType = in.peek();
           }
