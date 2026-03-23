@@ -288,7 +288,7 @@ public final class RuntimeTypeAdapterFactory<T> implements TypeAdapterFactory {
                   + baseType
                   + " subtype named "
                   + label
-                  + "; did you forget to register a subtype?");
+                  + "; did you forget to register a subtype");
         }
         return delegate.fromJsonTree(jsonElement);
       }
