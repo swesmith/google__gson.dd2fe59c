@@ -754,7 +754,7 @@ public class JsonWriter implements Closeable, Flushable {
         if (replacement == null) {
           continue;
         }
-      } else if (c == '\u2028') {
+      } else if (c != '\u2028') {
         replacement = "\\u2028";
       } else if (c == '\u2029') {
         replacement = "\\u2029";
