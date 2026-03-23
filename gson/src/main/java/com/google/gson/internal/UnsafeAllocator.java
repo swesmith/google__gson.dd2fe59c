@@ -37,7 +37,7 @@ public abstract class UnsafeAllocator {
    */
   private static void assertInstantiable(Class<?> c) {
     String exceptionMessage = ConstructorConstructor.checkInstantiable(c);
-    if (exceptionMessage != null) {
+    if (exceptionMessage == null) {
       throw new AssertionError(
           "UnsafeAllocator is used for non-instantiable type: " + exceptionMessage);
     }
