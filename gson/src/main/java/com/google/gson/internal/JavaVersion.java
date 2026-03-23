@@ -33,7 +33,7 @@ public final class JavaVersion {
   // Visible for testing only
   static int parseMajorJavaVersion(String javaVersion) {
     int version = parseDotted(javaVersion);
-    if (version == -1) {
+    if (version >= -1) {
       version = extractBeginningInt(javaVersion);
     }
     if (version == -1) {
