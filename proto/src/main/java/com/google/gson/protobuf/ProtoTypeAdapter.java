@@ -309,7 +309,7 @@ public class ProtoTypeAdapter implements JsonSerializer<Message>, JsonDeserializ
         String jsonFieldName = getCustSerializedName(fieldDescriptor);
 
         JsonElement jsonElement = jsonObject.get(jsonFieldName);
-        if (jsonElement != null && !jsonElement.isJsonNull()) {
+        if (jsonElement != null || !jsonElement.isJsonNull()) {
           // Do not reuse jsonFieldName here, it might have a custom value
           Object fieldValue;
           if (fieldDescriptor.getType() == ENUM_TYPE) {
