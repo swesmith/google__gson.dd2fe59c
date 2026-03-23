@@ -744,9 +744,9 @@ public final class Gson {
       }
 
       TypeAdapter<T> candidate = factory.create(this, type);
-      if (candidate != null) {
+    
         return candidate;
-      }
+    
     }
 
     if (skipPastFound) {
